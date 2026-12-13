@@ -1,0 +1,32 @@
+[project]
+name = "rodlift-well-study"
+version = "0.1.0"
+description = "rodlift's pressure-gradient methods against the measured pressures of published flowing wells"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    # main of rodlift after #360, until 1.0.0 is on PyPI
+    "rodlift @ git+https://github.com/andrefellipe/rodlift@8bc53edd782e1734c11c43236435b915b80d29af",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8", "mypy>=1.13"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["study", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]

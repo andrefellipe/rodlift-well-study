@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: >-
+  If you use this study, please cite it as below, and cite the papers whose measured
+  wells you use (listed in data/README.md).
+type: software
+title: "rodlift well study: pressure-gradient methods against measured flowing wells"
+authors:
+  - given-names: Andre
+    family-names: Fellipe
+    orcid: "https://orcid.org/0009-0003-1938-3435"
+repository-code: "https://github.com/andrefellipe/rodlift-well-study"
+license: Apache-2.0
+version: 0.1.0
+keywords:
+  - petroleum engineering
+  - multiphase flow
+  - pressure gradient
+  - reproducible study
+references:
+  - type: software
+    title: "rodlift: sucker-rod pumping, multiphase well flow and black-oil fluid properties in Python"
+    authors:
+      - given-names: Andre
+        family-names: Fellipe
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.24734404
+  - type: article
+    title: "Pressure drop in wells producing oil and gas"
+    authors:
+      - family-names: Aziz
+        given-names: K.
+      - family-names: Govier
+        given-names: G.W.
+      - family-names: Fogarasi
+        given-names: M.
+    journal: "Journal of Canadian Petroleum Technology"
+    volume: 11
+    issue: 3
+    start: 38
+    end: 48
+    year: 1972
+    doi: 10.2118/72-03-04
+  - type: article
+    title: "Two-phase vertical flow in oil wells - prediction of pressure drop"
+    authors:
+      - family-names: Chierici
+        given-names: G.L.
+      - family-names: Ciucci
+        given-names: G.M.
+      - family-names: Sclocchi
+        given-names: G.
+    journal: "Journal of Petroleum Technology"
+    volume: 26
+    issue: 8
+    start: 927
+    end: 938
+    year: 1974
+    doi: 10.2118/4316-PA
