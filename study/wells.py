@@ -1,4 +1,4 @@
-"""The measured wells, as transcribed in ``data/``."""
+"""The measured wells and the printed results, as transcribed in ``data/``."""
 
 from __future__ import annotations
 
@@ -74,6 +74,51 @@ class ChiericiWell:
     @property
     def annulus(self) -> bool:
         return self.tubing_in == "A"
+
+
+@dataclass(frozen=True)
+class EspanolWell:
+    """One row of Table 2 of Espanol, Holmes & Brown (1969), in its units.
+
+    The wells that Aziz, Govier & Fogarasi (1972) code ``E`` are 38 of these, and the errors
+    that they print for Hagedorn & Brown and for Duns & Ros are those of these drops.
+    """
+
+    no: int
+    p_top_psia: float
+    p_bottom_psia: float
+    dp_measured_psi: float
+    depth_ft: float
+    #: Calculated pressure drops, psi. ``hagedorn_brown`` is the method as the paper
+    #: modified it: the holdup of no slippage, and the correlation of Griffith & Wallis.
+    dp_calc_psi: dict[str, float]
+    #: Printed errors of the pressure drop, %: (measured - calculated)/measured; None
+    #: where the scan cannot be read.
+    printed: dict[str, float | None]
+
+    def bhp_error(self, method: str) -> float:
+        """Error of the bottom-hole pressure of ``method``, %, with the sign of Aziz et al."""
+        calculated = self.p_top_psia + self.dp_calc_psi[method]
+        return (calculated / self.p_bottom_psia - 1.0) * 100.0
+
+
+def espanol() -> list[EspanolWell]:
+    """The 44 wells of Table 2 of Espanol, Holmes & Brown (1969)."""
+    columns = {"hagedorn_brown": "hb", "orkiszewski": "ork", "duns_ros": "dr"}
+    wells = []
+    for row in _rows("espanol1969_table2.csv"):
+        wells.append(
+            EspanolWell(
+                no=int(row["no"]),
+                p_top_psia=float(row["p_top_psia"]),
+                p_bottom_psia=float(row["p_bottom_psia"]),
+                dp_measured_psi=float(row["dp_measured_psi"]),
+                depth_ft=float(row["depth_ft"]),
+                dp_calc_psi={m: float(row[f"dp_{c}_psi"]) for m, c in columns.items()},
+                printed={m: _number(row[f"err_{c}"]) for m, c in columns.items()},
+            )
+        )
+    return wells
 
 
 def aziz() -> list[AzizWell]:

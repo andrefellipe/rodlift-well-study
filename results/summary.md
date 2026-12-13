@@ -121,12 +121,15 @@ in every well that a vertical pipe is outside its range of inclinations.
 
 Table 1 prints, for each well, the error of four methods: the authors' own, that of
 Orkiszewski, and those of Hagedorn & Brown and of Duns & Ros, whose results the paper
-takes from Espanol, Holmes & Brown (1969) (p. 42). Each is set here against the method
-of rodlift of the same name, and against its modified form where rodlift keeps one,
-over the wells that the paper does not question, where it prints an error and rodlift
-gives a pressure. *Printed* and *rodlift* are the mean error / the mean absolute
-error. *Median difference* is the median, over the wells, of the absolute difference
-between the two errors of a well, in points of error.
+takes from Espanol, Holmes & Brown (1969) (p. 42). Those two columns are the errors of
+the bottom-hole pressure that follow from the pressure drops of Table 2 of that paper
+(`data/espanol1969_table2.csv`), whose Hagedorn & Brown "was modified in two ways"
+(its third page): they are the errors of a modified form of the method. Each column is
+set here against the method of rodlift of the same name, and against its modified form
+where rodlift keeps one, over the wells that the paper does not question, where it
+prints an error and rodlift gives a pressure. *Printed* and *rodlift* are the mean
+error / the mean absolute error. *Median difference* is the median, over the wells, of
+the absolute difference between the two errors of a well, in points of error.
 
 | Errors printed for | rodlift's method | Wells | Printed, % | rodlift, % | Median difference, points | Wells within 2 points | Wells more than 10 points apart |
 |---|---|--:|--:|--:|--:|--:|--:|
@@ -149,6 +152,22 @@ The same median with each variation of what the paper does not give.
 | Hagedorn & Brown (Espanol's results) | `hagedorn_brown_modified` | 4.9 | 8.3 | 2.6 | 3.3 | 3.8 | 8.6 | 8.8 |
 | Hagedorn & Brown (Espanol's results) | `hagedorn_brown` | 23.2 | 28.0 | 25.9 | 24.5 | 26.8 | 27.1 | 24.1 |
 | Duns & Ros (Espanol's results) | `duns_ros` | 4.2 | 4.6 | 2.9 | 3.4 | 3.4 | 4.6 | 4.7 |
+
+### Two programs of the method of Orkiszewski, base case
+
+Espanol et al. also ran the method of Orkiszewski, which Aziz et al. programmed
+themselves. Over the wells of Espanol that Aziz et al. do not question, the errors of
+the bottom-hole pressure of the two programs of the time are set against each other,
+and those of rodlift against each: how far apart two programs of one published method
+were in these wells.
+
+| The two that are compared | Wells | Median difference, points | Wells within 2 points | Wells more than 10 points apart |
+|---|--:|--:|--:|--:|
+| The program of Espanol et al. and that of Aziz et al. | 35 | 2.8 | 14 | 7 |
+| `orkiszewski` and the program of Aziz et al. | 35 | 2.6 | 15 | 7 |
+| `orkiszewski` and the program of Espanol et al. | 35 | 5.4 | 4 | 12 |
+| `orkiszewski_modified` and the program of Aziz et al. | 35 | 2.6 | 15 | 7 |
+| `orkiszewski_modified` and the program of Espanol et al. | 35 | 5.3 | 4 | 11 |
 
 ## Chierici, Ciucci & Sclocchi (1974)
 
