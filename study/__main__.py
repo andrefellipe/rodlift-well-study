@@ -14,14 +14,18 @@ from study import results, summary
 
 README = Path(__file__).resolve().parent.parent / "README.md"
 SUMMARY = results.RESULTS / "summary.md"
-START, END = "<!-- results: start -->", "<!-- results: end -->"
+#: The tables of the README, each between the two comments that name it.
+TABLES = {"results": summary.readme_table, "printed": summary.readme_printed}
 
 
 def _readme(rows: dict[str, results.Rows]) -> str:
     text = README.read_text(encoding="utf-8")
-    head, rest = text.split(START + "\n", 1)
-    _, tail = rest.split(END, 1)
-    return f"{head}{START}\n{summary.readme_table(rows)}{END}{tail}"
+    for name, table in TABLES.items():
+        start, end = f"<!-- {name}: start -->", f"<!-- {name}: end -->"
+        head, rest = text.split(start + "\n", 1)
+        _, tail = rest.split(end, 1)
+        text = f"{head}{start}\n{table(rows)}{end}{tail}"
+    return text
 
 
 def _write_tables(rows: dict[str, results.Rows]) -> None:
@@ -45,7 +49,7 @@ def main(argv: list[str]) -> int:
         if SUMMARY.read_text(encoding="utf-8") != summary.render(held):
             problems.append("results/summary.md is not the summary of the results files")
         if README.read_text(encoding="utf-8") != _readme(held):
-            problems.append("the table of README.md is not that of the results files")
+            problems.append("the tables of README.md are not those of the results files")
         for problem in problems[:50]:
             print(problem)
         if problems:

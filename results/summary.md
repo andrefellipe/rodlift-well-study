@@ -117,6 +117,39 @@ in every well that a vertical pipe is outside its range of inclinations.
 | `guzhov` † | 8.4 (34) | 8.4 (34) | 8.5 (36) | 8.3 (36) | 8.2 (34) | 8.6 (34) | 8.4 (34) |
 | *closest* | `aziz_govier_fogarasi` | `chierici` | `beggs_brill_palmer` | `pearson` | `aziz_govier_fogarasi` | `aziz_govier_fogarasi` | `aziz_govier_fogarasi` |
 
+### rodlift against the errors that the paper prints, base case
+
+Table 1 prints, for each well, the error of four methods: the authors' own, that of
+Orkiszewski, and those of Hagedorn & Brown and of Duns & Ros, whose results the paper
+takes from Espanol, Holmes & Brown (1969) (p. 42). Each is set here against the method
+of rodlift of the same name, and against its modified form where rodlift keeps one,
+over the wells that the paper does not question, where it prints an error and rodlift
+gives a pressure. *Printed* and *rodlift* are the mean error / the mean absolute
+error. *Median difference* is the median, over the wells, of the absolute difference
+between the two errors of a well, in points of error.
+
+| Errors printed for | rodlift's method | Wells | Printed, % | rodlift, % | Median difference, points | Wells within 2 points | Wells more than 10 points apart |
+|---|---|--:|--:|--:|--:|--:|--:|
+| Aziz et al.'s method | `aziz_govier_fogarasi` | 44 | −0.7 / 8.9 | −2.5 / 8.4 | 1.0 | 28 | 3 |
+| Orkiszewski | `orkiszewski` | 43 | −2.6 / 8.9 | −7.5 / 10.6 | 2.3 | 21 | 7 |
+| Orkiszewski | `orkiszewski_modified` | 43 | −2.6 / 8.9 | −6.8 / 10.6 | 2.6 | 19 | 7 |
+| Hagedorn & Brown (Espanol's results) | `hagedorn_brown_modified` | 35 | −18.2 / 20.5 | −19.4 / 19.9 | 4.9 | 12 | 9 |
+| Hagedorn & Brown (Espanol's results) | `hagedorn_brown` | 35 | −18.2 / 20.5 | −44.6 / 44.6 | 23.2 | 1 | 30 |
+| Duns & Ros (Espanol's results) | `duns_ros` | 35 | −4.9 / 11.1 | −8.9 / 10.5 | 4.2 | 11 | 5 |
+
+### Median difference from the printed errors in each case, points
+
+The same median with each variation of what the paper does not give.
+
+| Errors printed for | rodlift's method | base | gas gravity 0.65 | gas gravity 0.90 | gauge pressures | 1.0 °F per 100 ft | 2.0 °F per 100 ft | 120 °F at the top |
+|---|---|--:|--:|--:|--:|--:|--:|--:|
+| Aziz et al.'s method | `aziz_govier_fogarasi` | 1.0 | 1.4 | 1.0 | 1.0 | 1.3 | 1.9 | 1.8 |
+| Orkiszewski | `orkiszewski` | 2.3 | 3.4 | 1.5 | 1.6 | 1.6 | 3.8 | 3.6 |
+| Orkiszewski | `orkiszewski_modified` | 2.6 | 3.4 | 1.5 | 1.7 | 1.7 | 4.0 | 3.7 |
+| Hagedorn & Brown (Espanol's results) | `hagedorn_brown_modified` | 4.9 | 8.3 | 2.6 | 3.3 | 3.8 | 8.6 | 8.8 |
+| Hagedorn & Brown (Espanol's results) | `hagedorn_brown` | 23.2 | 28.0 | 25.9 | 24.5 | 26.8 | 27.1 | 24.1 |
+| Duns & Ros (Espanol's results) | `duns_ros` | 4.2 | 4.6 | 2.9 | 3.4 | 3.4 | 4.6 | 4.7 |
+
 ## Chierici, Ciucci & Sclocchi (1974)
 
 ### The 27 wells that flow up the tubing, smaller inside diameters
@@ -244,6 +277,21 @@ in every well that a vertical pipe is outside its range of inclinations.
 | `hagedorn_brown` | 21.5 | 22.6 |
 | `guzhov` † | 4.4 (25) | 4.3 (25) |
 | `mukherjee_brill` | 6.6 (26) | 6.5 (26) |
+
+### rodlift against the errors that the paper prints, smaller inside diameters
+
+Table 2 prints the error of the authors' own method in each well. It is set here
+against rodlift's `chierici`, whose fluid is that of rodlift's correlations (below),
+as in the wells of Aziz et al.; then the median difference with each assumption of
+the inside diameters.
+
+| Errors printed for | rodlift's method | Wells | Printed, % | rodlift, % | Median difference, points | Wells within 2 points | Wells more than 10 points apart |
+|---|---|--:|--:|--:|--:|--:|--:|
+| Chierici et al.'s method | `chierici` | 27 | −0.4 / 4.4 | +2.7 / 6.4 | 3.4 | 7 | 5 |
+
+| Errors printed for | rodlift's method | smaller inside diameters | larger inside diameters |
+|---|---|--:|--:|
+| Chierici et al.'s method | `chierici` | 3.4 | 3.4 |
 
 ### rodlift's correlations against the measured oils
 

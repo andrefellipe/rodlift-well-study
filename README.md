@@ -108,6 +108,60 @@ A negative error is a calculated pressure below the measured one. What the table
 - **`guzhov` stops outside its domain** in 10 of the 44 wells of Aziz et al. and 2 of
   the 27 of Chierici et al.; its means are over the others only.
 
+## Against the errors that the papers print
+
+Table 1 of Aziz et al. prints, for each well, the error of four methods: their own, that
+of Orkiszewski, and those of Hagedorn & Brown and of Duns & Ros, whose results the paper
+takes from Espanol, Holmes & Brown (1969, paper SPE 2553). Table 2 of Chierici et al.
+prints that of their own method. A method of rodlift that does what the program of the
+paper did gives the same error in each well, as far as the assumptions of this study are
+those of the paper. Each row sets the two against each other in the base cases, over the
+wells where the paper prints an error: the mean error / the mean absolute error of each,
+in per cent, and then the absolute difference between the two errors of a well, in
+percentage points.
+
+<!-- printed: start -->
+| Paper | Errors printed for | rodlift's method | Wells | Printed, % | rodlift, % | Median difference, points | Wells within 2 points | Wells more than 10 points apart |
+|---|---|---|--:|--:|--:|--:|--:|--:|
+| Aziz et al. | Aziz et al.'s method | `aziz_govier_fogarasi` | 44 | −0.7 / 8.9 | −2.5 / 8.4 | 1.0 | 28 | 3 |
+| Aziz et al. | Orkiszewski | `orkiszewski` | 43 | −2.6 / 8.9 | −7.5 / 10.6 | 2.3 | 21 | 7 |
+| Aziz et al. | Orkiszewski | `orkiszewski_modified` | 43 | −2.6 / 8.9 | −6.8 / 10.6 | 2.6 | 19 | 7 |
+| Aziz et al. | Hagedorn & Brown (Espanol's results) | `hagedorn_brown_modified` | 35 | −18.2 / 20.5 | −19.4 / 19.9 | 4.9 | 12 | 9 |
+| Aziz et al. | Hagedorn & Brown (Espanol's results) | `hagedorn_brown` | 35 | −18.2 / 20.5 | −44.6 / 44.6 | 23.2 | 1 | 30 |
+| Aziz et al. | Duns & Ros (Espanol's results) | `duns_ros` | 35 | −4.9 / 11.1 | −8.9 / 10.5 | 4.2 | 11 | 5 |
+| Chierici et al. | Chierici et al.'s method | `chierici` | 27 | −0.4 / 4.4 | +2.7 / 6.4 | 3.4 | 7 | 5 |
+<!-- printed: end -->
+
+- **`aziz_govier_fogarasi` gives the errors of the paper's own method**: 8.4 % against
+  8.9 % in absolute value, with a median difference of 1.0 point and 28 of the 44 wells
+  within 2. The three wells more than 10 points apart (27, 45 and 47) are three of the
+  four where the paper finds the friction significant (p. 42).
+- **`hagedorn_brown_modified` gives, on average, the errors that the paper prints for
+  Hagedorn & Brown**: −19.4 / 19.9 % against −18.2 / 20.5 %. The paper does not say
+  which form of the method the program of Espanol et al. had, and this study has not
+  read their paper. Well by well, the two are within 2 points in 12 of the 35 wells and
+  more than 10 points apart in 9. Four of the 9 are the wells that produce the most
+  water (13, 15, 17 and 29), where the printed errors are 21 to 58 points below
+  rodlift's.
+- **`hagedorn_brown`, the method as published in 1965, does not**: 44.6 % in absolute
+  value, and within 2 points of the printed error in one well. No variation of the
+  assumptions brings it closer: its median difference is 23.2 to 28.0 points in the
+  seven cases, where those of the other five methods are 1.0 to 8.8
+  ([`results/summary.md`](results/summary.md)). In 43 of the 44 wells rodlift warns that
+  the liquid holdup that the method reads from its charts is below the no-slip holdup,
+  that of a gas and a liquid that move at one velocity. It is a liquid that rises faster
+  than the gas, which upward flow does not allow. Brill & Mukherjee (*Multiphase Flow in
+  Wells*, 1999, p. 30) write that the values of the charts "are often less than no-slip
+  holdup values", and list the modifications in use: `hagedorn_brown_modified` takes the
+  no-slip holdup where the charts give less, and the method of Griffith & Wallis in
+  bubble flow.
+- **`orkiszewski` and `duns_ros` are below the printed errors**, by 4.9 and 4.0 points
+  on average, with median differences of 2.3 and 4.2 points. What Table 1 does not give
+  moves them: with a gas gravity of 0.90, the medians are 1.5 and 2.9 points.
+- **`chierici` is not as close to the errors of Chierici et al.**: 6.4 % against 4.4 %
+  in absolute value, with a median difference of 3.4 points. The fluid of the study is
+  not fitted to the oils that the paper measured (below).
+
 ## What it does not show
 
 - **The wells are few, and alike.** 71 wells, all vertical, 55 of them producing less
@@ -132,7 +186,7 @@ With [uv](https://docs.astral.sh/uv/):
 uv sync                          # Python, rodlift at the commit of pyproject.toml
 uv run python -m study run       # every traverse, about 4 minutes; writes results/
 uv run python -m study check     # every traverse again, compared with results/
-uv run pytest                    # the checks of the transcribed tables
+uv run pytest                    # checks of the transcribed tables and of the comparison
 ```
 
 The CI runs `check` on every change, so the files of `results/` are those that the

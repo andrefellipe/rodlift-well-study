@@ -19,6 +19,17 @@ PRINTED_AZIZ = {
     "hagedorn_brown": "Hagedorn & Brown (Espanol's results)",
     "duns_ros": "Duns & Ros (Espanol's results)",
 }
+#: The methods of rodlift that are set against each column of errors of Table 1 of Aziz
+#: et al.: the method of that name and, where rodlift keeps one, its modified form.
+AGAINST_PRINTED_AZIZ = {
+    "aziz_govier_fogarasi": ("aziz_govier_fogarasi",),
+    "orkiszewski": ("orkiszewski", "orkiszewski_modified"),
+    "hagedorn_brown": ("hagedorn_brown_modified", "hagedorn_brown"),
+    "duns_ros": ("duns_ros",),
+}
+PRINTED_CHIERICI = "Chierici et al.'s method"
+#: The two errors of a well are close within this many points, and far apart beyond that many.
+CLOSE, FAR = 2.0, 10.0
 
 
 @dataclass(frozen=True)
@@ -28,10 +39,40 @@ class Stats:
     mean_abs: float
 
 
-def _stats(values: list[float]) -> Stats | None:
-    if not values:
-        return None
+def _some(values: list[float]) -> Stats:
     return Stats(len(values), statistics.fmean(values), statistics.fmean(abs(v) for v in values))
+
+
+def _stats(values: list[float]) -> Stats | None:
+    return _some(values) if values else None
+
+
+@dataclass(frozen=True)
+class Agreement:
+    """The errors of a method of rodlift against those that a paper prints, well by well."""
+
+    printed: Stats
+    ours: Stats
+    #: Median of the absolute difference of the two errors of a well, points of error.
+    median: float
+    #: Wells where the two errors are within ``CLOSE`` points, and more than ``FAR`` apart.
+    close: int
+    far: int
+
+
+def agreement(printed: dict[int, float], ours: dict[int, float]) -> Agreement | None:
+    """Over the wells that have both errors; ``None`` if there is none."""
+    wells = sorted(printed.keys() & ours.keys())
+    if not wells:
+        return None
+    apart = [abs(ours[w] - printed[w]) for w in wells]
+    return Agreement(
+        printed=_some([printed[w] for w in wells]),
+        ours=_some([ours[w] for w in wells]),
+        median=statistics.median(apart),
+        close=sum(a <= CLOSE for a in apart),
+        far=sum(a > FAR for a in apart),
+    )
 
 
 def _signed(value: float) -> str:
@@ -146,6 +187,69 @@ def _failures(errors: _Errors, case: str, wells: list[int]) -> list[str]:
     return lines
 
 
+#: A column of printed errors: its label, the error of each well, the methods of rodlift.
+Printed = tuple[str, dict[int, float], tuple[str, ...]]
+
+
+def _printed_aziz(wells: list[AzizWell]) -> list[Printed]:
+    """The four columns of errors of Table 1, over the wells that the paper does not question."""
+    out: list[Printed] = []
+    for method, methods in AGAINST_PRINTED_AZIZ.items():
+        errors = {w.no: w.printed[method] for w in wells if not w.questioned}
+        printed = {no: error for no, error in errors.items() if error is not None}
+        out.append((PRINTED_AZIZ[method], printed, methods))
+    return out
+
+
+def _printed_chierici(wells: list[ChiericiWell]) -> list[Printed]:
+    printed = {w.case: w.err_dp_pct for w in wells if not w.annulus}
+    return [(PRINTED_CHIERICI, printed, ("chierici",))]
+
+
+def _against_printed(
+    errors: _Errors, case: str, columns: list[Printed], paper: str | None = None
+) -> list[str]:
+    """One row for each method of rodlift that is set against a column of printed errors."""
+    head = "" if paper is None else "| Paper "
+    lines = [
+        f"{head}| Errors printed for | rodlift's method | Wells | Printed, % | rodlift, % "
+        f"| Median difference, points | Wells within {CLOSE:g} points "
+        f"| Wells more than {FAR:g} points apart |",
+        ("" if paper is None else "|---") + "|---|---|--:|--:|--:|--:|--:|--:|",
+    ]
+    for label, printed, methods in columns:
+        for method in methods:
+            found = agreement(printed, errors.errors[case][method])
+            if found is None:
+                continue
+            lines.append(
+                ("" if paper is None else f"| {paper} ")
+                + f"| {label} | `{method}` | {found.ours.n} "
+                f"| {_signed(found.printed.mean)} / {found.printed.mean_abs:.1f} "
+                f"| {_signed(found.ours.mean)} / {found.ours.mean_abs:.1f} "
+                f"| {found.median:.1f} | {found.close} | {found.far} |"
+            )
+    return lines
+
+
+def _against_printed_by_case(
+    errors: _Errors, cases: list[str], columns: list[Printed]
+) -> list[str]:
+    """The median difference from the printed errors with each set of assumptions."""
+    lines = [
+        "| Errors printed for | rodlift's method | " + " | ".join(cases) + " |",
+        "|---|---|" + "--:|" * len(cases),
+    ]
+    for label, printed, methods in columns:
+        for method in methods:
+            cells = []
+            for case in cases:
+                found = agreement(printed, errors.errors[case][method])
+                cells.append(DASH if found is None else f"{found.median:.1f}")
+            lines.append(f"| {label} | `{method}` | " + " | ".join(cells) + " |")
+    return lines
+
+
 def render(rows: dict[str, Rows]) -> str:
     """The whole of ``results/summary.md``."""
     azw, chw = aziz(), chierici()
@@ -215,6 +319,25 @@ def render(rows: dict[str, Rows]) -> str:
     )
     out += [
         "",
+        "### rodlift against the errors that the paper prints, base case",
+        "",
+        "Table 1 prints, for each well, the error of four methods: the authors' own, that of",
+        "Orkiszewski, and those of Hagedorn & Brown and of Duns & Ros, whose results the paper",
+        "takes from Espanol, Holmes & Brown (1969) (p. 42). Each is set here against the method",
+        "of rodlift of the same name, and against its modified form where rodlift keeps one,",
+        "over the wells that the paper does not question, where it prints an error and rodlift",
+        "gives a pressure. *Printed* and *rodlift* are the mean error / the mean absolute",
+        "error. *Median difference* is the median, over the wells, of the absolute difference",
+        "between the two errors of a well, in points of error.",
+        "",
+        *_against_printed(az, base, _printed_aziz(azw)),
+        "",
+        "### Median difference from the printed errors in each case, points",
+        "",
+        "The same median with each variation of what the paper does not give.",
+        "",
+        *_against_printed_by_case(az, [c.name for c in AZIZ_CASES], _printed_aziz(azw)),
+        "",
         "## Chierici, Ciucci & Sclocchi (1974)",
         "",
         f"### The {len(c_sets['all'])} wells that flow up the tubing, {c_base}",
@@ -248,6 +371,17 @@ def render(rows: dict[str, Rows]) -> str:
         out.append(f"| {ch.name(method)} | " + " | ".join(cells) + " |")
     out += [
         "",
+        f"### rodlift against the errors that the paper prints, {c_base}",
+        "",
+        "Table 2 prints the error of the authors' own method in each well. It is set here",
+        "against rodlift's `chierici`, whose fluid is that of rodlift's correlations (below),",
+        "as in the wells of Aziz et al.; then the median difference with each assumption of",
+        "the inside diameters.",
+        "",
+        *_against_printed(ch, c_base, _printed_chierici(chw)),
+        "",
+        *_against_printed_by_case(ch, [c.name for c in CHIERICI_CASES], _printed_chierici(chw)),
+        "",
         "### rodlift's correlations against the measured oils",
         "",
         "The fluid of each well is rodlift's `BlackOil` of the API gravity, separator gas",
@@ -269,6 +403,16 @@ def render(rows: dict[str, Rows]) -> str:
             f"| {row['muo_measured_cp']} | {float(row['muo_rodlift_cp']):.2f} |"
         )
     return "\n".join(out).replace("\n\n\n", "\n\n") + "\n"
+
+
+def readme_printed(rows: dict[str, Rows]) -> str:
+    """The table of the README against the errors that the two papers print, base cases."""
+    az, ch = _Errors(rows["aziz"], "error_pct"), _Errors(rows["chierici"], "dp_error_pct")
+    lines = _against_printed(az, AZIZ_CASES[0].name, _printed_aziz(aziz()), "Aziz et al.")
+    lines += _against_printed(
+        ch, CHIERICI_CASES[0].name, _printed_chierici(chierici()), "Chierici et al."
+    )[2:]
+    return "\n".join(lines) + "\n"
 
 
 def readme_table(rows: dict[str, Rows]) -> str:
