@@ -2,8 +2,9 @@
 
 Each table prints a quantity twice: Aziz et al. the measured bottom-hole pressure and the
 calculated one with its error, Chierici et al. the wellhead and bottom-hole pressures with
-their difference, and the calculated drop with its error. A wrong digit in one of those
-columns breaks the agreement.
+their difference, and the calculated drop with its error, Espanol et al. the two pressures
+with their difference, and each calculated drop with its error. A wrong digit in one of
+those columns breaks the agreement.
 """
 
 from __future__ import annotations
@@ -15,7 +16,7 @@ from rodlift.flow import CorrelationMethod
 
 from study import METHODS
 from study.results import differences
-from study.wells import aziz, chierici
+from study.wells import aziz, chierici, espanol
 
 
 def test_aziz_has_the_48_wells_of_table_1() -> None:
@@ -64,6 +65,46 @@ def test_chierici_error_is_that_of_the_calculated_drop() -> None:
 def test_chierici_oil_at_its_bubble_point_holds_gas() -> None:
     for well in chierici():
         assert well.bo_pb > 1.0 and well.rs_pb > 0.0 and well.pb_kgcm2a > 1.0, well.case
+
+
+def test_espanol_has_the_44_wells_of_table_2() -> None:
+    wells = espanol()
+    assert [w.no for w in wells] == list(range(1, 45))
+    # The text counts the wells by depth (fourth page): 25 deeper than 10,000 ft, 5 from
+    # 9,000 to 10,000, 6 from 8,000 to 9,000, 4 from 7,000 to 8,000, the others 3,800 or more.
+    bands = ((10000, 99999), (9000, 10000), (8000, 9000), (7000, 8000), (3800, 7000))
+    counts = [sum(low < w.depth_ft <= high for w in wells) for low, high in bands]
+    assert counts == [25, 5, 6, 4, 4]
+
+
+def test_espanol_drop_is_the_bottom_less_the_wellhead_pressure() -> None:
+    for well in espanol():
+        assert well.p_bottom_psia - well.p_top_psia == well.dp_measured_psi, well.no
+
+
+def test_espanol_errors_are_those_of_the_calculated_drops() -> None:
+    # The drops are printed to 1 psi and the errors to 0.1 %. The table does not always
+    # agree with itself: in seven places the error is not that of the drop beside it,
+    # twice by its sign (the Duns & Ros of wells 10 and 15).
+    printed_otherwise = {
+        (2, "orkiszewski"),
+        (7, "orkiszewski"),
+        (10, "hagedorn_brown"),
+        (10, "duns_ros"),
+        (15, "duns_ros"),
+        (36, "orkiszewski"),
+        (41, "orkiszewski"),
+    }
+    found = set()
+    for well in espanol():
+        for method, printed in well.printed.items():
+            if printed is None:
+                assert (well.no, method) == (44, "duns_ros")  # cut off on the scan
+                continue
+            error = (1.0 - well.dp_calc_psi[method] / well.dp_measured_psi) * 100.0
+            if abs(error - printed) > 0.3:
+                found.add((well.no, method))
+    assert found == printed_otherwise
 
 
 def test_the_methods_are_those_of_rodlift() -> None:

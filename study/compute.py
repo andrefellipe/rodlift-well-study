@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import math
 import warnings
 from dataclasses import dataclass
@@ -30,6 +31,9 @@ class Outcome:
     #: Whether rodlift warned that the inclination of the pipe is outside the range of
     #: the method: one developed for pipelines, used in a vertical well.
     outside_inclinations: bool
+    #: The messages of the warnings, each once, in the order given. They are not written
+    #: to the results files, which hold the categories.
+    messages: tuple[str, ...] = ()
 
 
 def _traverse(
@@ -62,10 +66,11 @@ def _traverse(
     return Outcome("ok", float(result.end_pressure), *_warned(caught))
 
 
-def _warned(caught: list[warnings.WarningMessage]) -> tuple[str, bool]:
+def _warned(caught: list[warnings.WarningMessage]) -> tuple[str, bool, tuple[str, ...]]:
     names = ";".join(sorted({w.category.__name__ for w in caught}))
-    inclination = any("range of pipe inclinations" in str(w.message) for w in caught)
-    return names, inclination
+    messages = tuple(dict.fromkeys(str(w.message) for w in caught))
+    inclination = any("range of pipe inclinations" in message for message in messages)
+    return names, inclination, messages
 
 
 # --------------------------------------------------------------------------- #
@@ -118,8 +123,7 @@ def aziz_bottom_pressure(well: AzizWell, method: str, case: AzizCase) -> Outcome
         bottom_temperature=float(units.degf_to_k(bottom_f)),
         method=method,
     )
-    pressure = float(units.pa_to_psi(outcome.pressure - offset))
-    return Outcome(outcome.status, pressure, outcome.warnings, outcome.outside_inclinations)
+    return dataclasses.replace(outcome, pressure=float(units.pa_to_psi(outcome.pressure - offset)))
 
 
 # --------------------------------------------------------------------------- #
@@ -165,9 +169,7 @@ def chierici_bottom_pressure(well: ChiericiWell, method: str, case: ChiericiCase
         bottom_temperature=float(units.degc_to_k(well.tbh_c)),
         method=method,
     )
-    return Outcome(
-        outcome.status, outcome.pressure / KG_CM2, outcome.warnings, outcome.outside_inclinations
-    )
+    return dataclasses.replace(outcome, pressure=outcome.pressure / KG_CM2)
 
 
 @dataclass(frozen=True)
