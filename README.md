@@ -136,7 +136,10 @@ uv run pytest                    # the checks of the transcribed tables
 ```
 
 The CI runs `check` on every change, so the files of `results/` are those that the
-pinned rodlift computes.
+pinned rodlift computes. `check` compares each pressure to 0.05 % of its value: a
+traverse is accurate to its steps, whose error rodlift estimates at 0.01 % of the
+pressure, and the same traverse agrees to about that on two platforms, not to the last
+digit. The tables are written from the files, and do not change with the platform.
 
 ## Citing
 

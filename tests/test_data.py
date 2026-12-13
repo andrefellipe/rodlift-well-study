@@ -76,7 +76,8 @@ def test_a_difference_in_the_last_digits_is_not_a_change() -> None:
     old = {"aziz": [{**row, "bhp_psi": "1000.000", "error_pct": "1.0000"}]}
     for name in ("chierici", "fluids"):
         old[name] = []
-    same = {**old, "aziz": [{**row, "bhp_psi": "1000.001", "error_pct": "1.0001"}]}
-    moved = {**old, "aziz": [{**row, "bhp_psi": "1000.010", "error_pct": "1.0010"}]}
+    # as macOS and Linux differ: 6e-5 of the pressure
+    same = {**old, "aziz": [{**row, "bhp_psi": "1000.060", "error_pct": "1.0060"}]}
+    moved = {**old, "aziz": [{**row, "bhp_psi": "1001.000", "error_pct": "1.3000"}]}
     assert list(differences(same, old)) == []
     assert len(list(differences(moved, old))) == 2
