@@ -37,12 +37,16 @@ FLUID_FIELDS = (
     "muo_rodlift_cp",
 )
 FILES = {"aziz": AZIZ_FIELDS, "chierici": CHIERICI_FIELDS, "fluids": FLUID_FIELDS}
-#: Columns compared as numbers, with the largest difference that is not a change.
-TOLERANCE = {
-    "bhp_psi": 2e-3,
-    "error_pct": 2e-4,
-    "bhp_kgcm2a": 2e-4,
-    "dp_error_pct": 2e-4,
+#: Columns compared as numbers, with the largest difference that is not a change. A
+#: traverse is accurate to its steps, whose error rodlift estimates at 1e-4 of the
+#: pressure: the same traverse on two platforms agrees to about 1e-4, not to the last
+#: digit (6e-5 between macOS and Linux). Pressures are compared to 5e-4 of their value;
+#: the errors, which follow from them, to 0.2 point; the fluids, which take no steps, to
+#: the digits that they are written with.
+RELATIVE = {"bhp_psi": 5e-4, "bhp_kgcm2a": 5e-4}
+ABSOLUTE = {
+    "error_pct": 0.2,
+    "dp_error_pct": 0.2,
     "pb_rodlift_kgcm2a": 2e-4,
     "rs_rodlift": 2e-4,
     "bo_rodlift": 2e-6,
@@ -133,6 +137,12 @@ def read(directory: Path = RESULTS) -> dict[str, Rows]:
     return rows
 
 
+def _close(field: str, value: float, held: float) -> bool:
+    if field in RELATIVE:
+        return abs(value - held) <= RELATIVE[field] * abs(held)
+    return field in ABSOLUTE and abs(value - held) <= ABSOLUTE[field]
+
+
 def differences(new: dict[str, Rows], old: dict[str, Rows]) -> Iterable[str]:
     """What differs between two sets of results, beyond the rounding of the last digits."""
     for name in FILES:
@@ -144,7 +154,6 @@ def differences(new: dict[str, Rows], old: dict[str, Rows]) -> Iterable[str]:
                 held = theirs[field]
                 if value == held:
                     continue
-                close = field in TOLERANCE and value and held
-                if close and abs(float(value) - float(held)) <= TOLERANCE[field]:
+                if value and held and _close(field, float(value), float(held)):
                     continue
                 yield f"{name}.csv, line {line}, {field}: {value!r}, the file has {held!r}"
