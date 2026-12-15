@@ -12,11 +12,17 @@ from __future__ import annotations
 import collections
 import typing
 
+import rodlift
 from rodlift.flow import CorrelationMethod
 
-from study import METHODS
+from study import METHODS, RODLIFT_VERSION
 from study.results import differences
 from study.wells import aziz, chierici, espanol
+
+
+def test_the_results_name_the_rodlift_that_computes_them() -> None:
+    """The version that results/summary.md gives is the one that pyproject.toml pins."""
+    assert rodlift.__version__ == RODLIFT_VERSION
 
 
 def test_aziz_has_the_48_wells_of_table_1() -> None:

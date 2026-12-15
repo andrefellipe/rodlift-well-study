@@ -1,7 +1,7 @@
 """rodlift's pressure-gradient methods against the measured pressures of flowing wells."""
 
-#: The rodlift that the results were computed with: the commit of pyproject.toml.
-RODLIFT_COMMIT = "8bc53edd782e1734c11c43236435b915b80d29af"
+#: The rodlift that the results were computed with: the version of pyproject.toml.
+RODLIFT_VERSION = "1.0.0"
 
 #: The pressure-gradient methods of rodlift, in the order of its ``CorrelationMethod``.
 METHODS: tuple[str, ...] = (

@@ -93,7 +93,7 @@ smaller inside diameters,4,dukler,ok,319.1002,1.5187,CorrelationRangeWarning,1
 smaller inside diameters,4,dukler_eaton,ok,318.2852,1.2497,CorrelationRangeWarning,1
 smaller inside diameters,4,dukler_hughmark,ok,318.9178,1.4585,CorrelationRangeWarning,1
 smaller inside diameters,4,dukler_minami,ok,318.4356,1.2993,CorrelationRangeWarning,1
-smaller inside diameters,4,eaton,ok,318.0026,1.1564,CorrelationRangeWarning,1
+smaller inside diameters,4,eaton,ok,318.0052,1.1572,CorrelationRangeWarning,1
 smaller inside diameters,4,lockhart_martinelli,ok,319.6822,1.7109,CorrelationRangeWarning,1
 smaller inside diameters,4,olujic,ok,311.6068,-0.9552,CorrelationRangeWarning,1
 smaller inside diameters,4,guzhov,ok,317.2628,0.9121,CorrelationRangeWarning,1
@@ -318,7 +318,7 @@ smaller inside diameters,13,dukler,ok,316.8807,44.5692,CorrelationRangeWarning,1
 smaller inside diameters,13,dukler_eaton,ok,316.5521,44.4035,CorrelationRangeWarning,1
 smaller inside diameters,13,dukler_hughmark,ok,316.9678,44.6131,CorrelationRangeWarning,1
 smaller inside diameters,13,dukler_minami,ok,315.0077,43.6247,CorrelationRangeWarning,1
-smaller inside diameters,13,eaton,ok,288.2304,30.1212,CorrelationRangeWarning,1
+smaller inside diameters,13,eaton,ok,288.2255,30.1188,CorrelationRangeWarning,1
 smaller inside diameters,13,lockhart_martinelli,ok,369.4121,71.0601,CorrelationRangeWarning,1
 smaller inside diameters,13,olujic,ok,291.6506,31.8460,CorrelationRangeWarning,1
 smaller inside diameters,13,guzhov,ok,252.4916,12.0987,CorrelationRangeWarning,1
@@ -443,7 +443,7 @@ smaller inside diameters,18,dukler,ok,284.3606,3.7243,CorrelationRangeWarning,1
 smaller inside diameters,18,dukler_eaton,ok,282.9733,2.8991,CorrelationRangeWarning,1
 smaller inside diameters,18,dukler_hughmark,ok,284.3942,3.7443,CorrelationRangeWarning,1
 smaller inside diameters,18,dukler_minami,ok,282.2200,2.4509,CorrelationRangeWarning,1
-smaller inside diameters,18,eaton,ok,286.9185,5.2460,CorrelationRangeWarning,1
+smaller inside diameters,18,eaton,ok,286.9160,5.2445,CorrelationRangeWarning,1
 smaller inside diameters,18,lockhart_martinelli,ok,282.0933,2.3755,CorrelationRangeWarning,1
 smaller inside diameters,18,olujic,ok,283.8688,3.4318,CorrelationRangeWarning,1
 smaller inside diameters,18,guzhov,ok,283.0906,2.9688,CorrelationRangeWarning,1
@@ -618,7 +618,7 @@ smaller inside diameters,25,dukler,ok,234.2487,5.0891,CorrelationRangeWarning,1
 smaller inside diameters,25,dukler_eaton,ok,233.3388,4.4590,CorrelationRangeWarning,1
 smaller inside diameters,25,dukler_hughmark,ok,232.9561,4.1940,CorrelationRangeWarning,1
 smaller inside diameters,25,dukler_minami,ok,231.3808,3.1031,CorrelationRangeWarning,1
-smaller inside diameters,25,eaton,ok,235.9767,6.2858,CorrelationRangeWarning,1
+smaller inside diameters,25,eaton,ok,235.9643,6.2772,CorrelationRangeWarning,1
 smaller inside diameters,25,lockhart_martinelli,ok,199.4184,-19.0316,CorrelationRangeWarning,1
 smaller inside diameters,25,olujic,ok,226.3886,-0.3542,CorrelationRangeWarning,1
 smaller inside diameters,25,guzhov,ok,230.3706,2.4035,CorrelationRangeWarning,1
@@ -768,7 +768,7 @@ larger inside diameters,4,dukler,ok,318.1889,1.2179,CorrelationRangeWarning,1
 larger inside diameters,4,dukler_eaton,ok,317.4169,0.9630,CorrelationRangeWarning,1
 larger inside diameters,4,dukler_hughmark,ok,318.0992,1.1882,CorrelationRangeWarning,1
 larger inside diameters,4,dukler_minami,ok,317.5787,1.0164,CorrelationRangeWarning,1
-larger inside diameters,4,eaton,ok,317.1502,0.8750,CorrelationRangeWarning,1
+larger inside diameters,4,eaton,ok,317.1473,0.8740,CorrelationRangeWarning,1
 larger inside diameters,4,lockhart_martinelli,ok,318.8352,1.4312,CorrelationRangeWarning,1
 larger inside diameters,4,olujic,ok,311.2789,-1.0634,CorrelationRangeWarning,1
 larger inside diameters,4,guzhov,ok,316.9359,0.8042,CorrelationRangeWarning,1
@@ -993,7 +993,7 @@ larger inside diameters,13,dukler,ok,316.8807,44.5692,CorrelationRangeWarning,1
 larger inside diameters,13,dukler_eaton,ok,316.5521,44.4035,CorrelationRangeWarning,1
 larger inside diameters,13,dukler_hughmark,ok,316.9678,44.6131,CorrelationRangeWarning,1
 larger inside diameters,13,dukler_minami,ok,315.0077,43.6247,CorrelationRangeWarning,1
-larger inside diameters,13,eaton,ok,288.2304,30.1212,CorrelationRangeWarning,1
+larger inside diameters,13,eaton,ok,288.2255,30.1188,CorrelationRangeWarning,1
 larger inside diameters,13,lockhart_martinelli,ok,369.4121,71.0601,CorrelationRangeWarning,1
 larger inside diameters,13,olujic,ok,291.6506,31.8460,CorrelationRangeWarning,1
 larger inside diameters,13,guzhov,ok,252.4916,12.0987,CorrelationRangeWarning,1
@@ -1118,7 +1118,7 @@ larger inside diameters,18,dukler,ok,284.3606,3.7243,CorrelationRangeWarning,1
 larger inside diameters,18,dukler_eaton,ok,282.9733,2.8991,CorrelationRangeWarning,1
 larger inside diameters,18,dukler_hughmark,ok,284.3942,3.7443,CorrelationRangeWarning,1
 larger inside diameters,18,dukler_minami,ok,282.2200,2.4509,CorrelationRangeWarning,1
-larger inside diameters,18,eaton,ok,286.9185,5.2460,CorrelationRangeWarning,1
+larger inside diameters,18,eaton,ok,286.9160,5.2445,CorrelationRangeWarning,1
 larger inside diameters,18,lockhart_martinelli,ok,282.0933,2.3755,CorrelationRangeWarning,1
 larger inside diameters,18,olujic,ok,283.8688,3.4318,CorrelationRangeWarning,1
 larger inside diameters,18,guzhov,ok,283.0906,2.9688,CorrelationRangeWarning,1
@@ -1293,7 +1293,7 @@ larger inside diameters,25,dukler,ok,234.2487,5.0891,CorrelationRangeWarning,1
 larger inside diameters,25,dukler_eaton,ok,233.3388,4.4590,CorrelationRangeWarning,1
 larger inside diameters,25,dukler_hughmark,ok,232.9561,4.1940,CorrelationRangeWarning,1
 larger inside diameters,25,dukler_minami,ok,231.3808,3.1031,CorrelationRangeWarning,1
-larger inside diameters,25,eaton,ok,235.9767,6.2858,CorrelationRangeWarning,1
+larger inside diameters,25,eaton,ok,235.9643,6.2772,CorrelationRangeWarning,1
 larger inside diameters,25,lockhart_martinelli,ok,199.4184,-19.0316,CorrelationRangeWarning,1
 larger inside diameters,25,olujic,ok,226.3886,-0.3542,CorrelationRangeWarning,1
 larger inside diameters,25,guzhov,ok,230.3706,2.4035,CorrelationRangeWarning,1

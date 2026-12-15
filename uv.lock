@@ -490,11 +490,15 @@ wheels = [
 
 [[package]]
 name = "rodlift"
-version = "0.7.0"
-source = { git = "https://github.com/andrefellipe/rodlift?rev=8bc53edd782e1734c11c43236435b915b80d29af#8bc53edd782e1734c11c43236435b915b80d29af" }
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a0/81/234fd1376b26d9f52239231754bb15aa6105a8e577686c54be4d4d7cbc5c/rodlift-1.0.0.tar.gz", hash = "sha256:3372a72035c606a1d8fc81ecfcf48c48505e73c503767e5bfb7cb6a07bc22a26", size = 4566742, upload-time = "2026-12-15T21:40:12.547Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/24/ce/ea994da89dc153c2b3754c41b4e82047dbaaacf45b67f6e27fd9beec33c3/rodlift-1.0.0-py3-none-any.whl", hash = "sha256:6dc9970c6f496a0ef63057d794f9375b51e9dbe33a05bfb87f8987b5b833cf39", size = 355254, upload-time = "2026-12-15T21:40:10.368Z" },
 ]
 
 [[package]]
@@ -513,7 +517,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "rodlift", git = "https://github.com/andrefellipe/rodlift?rev=8bc53edd782e1734c11c43236435b915b80d29af" }]
+requires-dist = [{ name = "rodlift", specifier = "==1.0.0" }]
 
 [package.metadata.requires-dev]
 dev = [
