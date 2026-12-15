@@ -206,7 +206,7 @@ percentage points.
 With [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv sync                          # Python, rodlift at the commit of pyproject.toml
+uv sync                          # Python, rodlift at the version of pyproject.toml
 uv run python -m study run       # every traverse, about 4 minutes; writes results/
 uv run python -m study check     # every traverse again, compared with results/
 uv run pytest                    # checks of the transcribed tables and of the comparison

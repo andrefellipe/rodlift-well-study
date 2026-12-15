@@ -304,7 +304,7 @@ base,13,baxendell_thomas,ok,3536.156,-18.5030,,0
 base,13,fancher_brown,ok,3169.037,-26.9639,,0
 base,13,hagedorn_brown,ok,2194.929,-49.4140,CorrelationRangeWarning,0
 base,13,hagedorn_brown_modified,ok,3231.105,-25.5334,,0
-base,13,beggs_brill,ok,4001.766,-7.7722,,0
+base,13,beggs_brill,ok,4001.792,-7.7716,,0
 base,13,beggs_brill_palmer,ok,3858.115,-11.0829,,0
 base,13,orkiszewski,ok,3549.720,-18.1904,,0
 base,13,orkiszewski_modified,ok,3549.720,-18.1904,,0
@@ -506,8 +506,8 @@ base,21,hagedorn_brown,ok,1057.833,-71.0658,CorrelationRangeWarning,0
 base,21,hagedorn_brown_modified,ok,2335.678,-36.1138,,0
 base,21,beggs_brill,ok,3747.496,2.5026,,0
 base,21,beggs_brill_palmer,ok,3641.056,-0.4087,,0
-base,21,orkiszewski,ok,3180.078,-13.0176,,0
-base,21,orkiszewski_modified,ok,3180.078,-13.0176,,0
+base,21,orkiszewski,ok,3180.070,-13.0178,,0
+base,21,orkiszewski_modified,ok,3180.070,-13.0178,,0
 base,21,duns_ros,ok,3258.049,-10.8849,,0
 base,21,chierici,ok,3474.737,-4.9579,,0
 base,21,aziz_govier_fogarasi,ok,3485.089,-4.6748,,0
@@ -529,11 +529,11 @@ base,22,baxendell_thomas,ok,3040.376,-21.0292,,0
 base,22,fancher_brown,ok,2215.982,-42.4420,,0
 base,22,hagedorn_brown,ok,1065.683,-72.3199,CorrelationRangeWarning,0
 base,22,hagedorn_brown_modified,ok,2088.501,-45.7532,,0
-base,22,beggs_brill,ok,3607.896,-6.2884,,0
+base,22,beggs_brill,ok,3607.881,-6.2888,,0
 base,22,beggs_brill_palmer,ok,3444.664,-10.5282,,0
 base,22,orkiszewski,ok,2725.750,-29.2013,,0
 base,22,orkiszewski_modified,ok,2725.750,-29.2013,,0
-base,22,duns_ros,ok,3089.374,-19.7565,,0
+base,22,duns_ros,ok,3089.360,-19.7569,,0
 base,22,chierici,ok,3350.642,-12.9703,,0
 base,22,aziz_govier_fogarasi,ok,3353.724,-12.8903,,0
 base,22,pearson,ok,3280.384,-14.7952,,0
@@ -722,7 +722,7 @@ base,29,eaton,ok,4272.238,-7.0242,CorrelationRangeWarning,1
 base,29,lockhart_martinelli,ok,3448.321,-24.9549,CorrelationRangeWarning,1
 base,29,olujic,ok,3017.247,-34.3363,CorrelationRangeWarning,1
 base,29,guzhov,out_of_correlation_domain,,,CorrelationRangeWarning;RodliftWarning,1
-base,29,yocum,ok,2894.973,-36.9973,CorrelationRangeWarning,1
+base,29,yocum,ok,2895.006,-36.9966,CorrelationRangeWarning,1
 base,29,oliemans,ok,3442.569,-25.0801,CorrelationRangeWarning,1
 base,30,poettmann_carpenter,ok,4158.216,-19.0536,,0
 base,30,baxendell_thomas,ok,4133.198,-19.5406,,0
@@ -1418,7 +1418,7 @@ gas gravity 0.65,9,dukler,ok,2244.493,9.1679,CorrelationRangeWarning,1
 gas gravity 0.65,9,dukler_eaton,ok,2248.261,9.3512,CorrelationRangeWarning,1
 gas gravity 0.65,9,dukler_hughmark,ok,2212.831,7.6280,CorrelationRangeWarning,1
 gas gravity 0.65,9,dukler_minami,ok,2236.850,8.7962,CorrelationRangeWarning,1
-gas gravity 0.65,9,eaton,ok,2269.412,10.3800,CorrelationRangeWarning,1
+gas gravity 0.65,9,eaton,ok,2269.407,10.3797,CorrelationRangeWarning,1
 gas gravity 0.65,9,lockhart_martinelli,ok,1920.071,-6.6113,CorrelationRangeWarning,1
 gas gravity 0.65,9,olujic,ok,2102.210,2.2476,CorrelationRangeWarning,1
 gas gravity 0.65,9,guzhov,ok,2226.126,8.2746,CorrelationRangeWarning,1
@@ -1518,7 +1518,7 @@ gas gravity 0.65,13,dukler,ok,3896.300,-10.2028,CorrelationRangeWarning,1
 gas gravity 0.65,13,dukler_eaton,ok,3880.194,-10.5740,CorrelationRangeWarning,1
 gas gravity 0.65,13,dukler_hughmark,ok,3768.246,-13.1541,CorrelationRangeWarning,1
 gas gravity 0.65,13,dukler_minami,ok,3909.479,-9.8991,CorrelationRangeWarning,1
-gas gravity 0.65,13,eaton,ok,3915.662,-9.7566,CorrelationRangeWarning,1
+gas gravity 0.65,13,eaton,ok,3915.664,-9.7565,CorrelationRangeWarning,1
 gas gravity 0.65,13,lockhart_martinelli,ok,3442.131,-20.6699,CorrelationRangeWarning,1
 gas gravity 0.65,13,olujic,ok,2887.709,-33.4476,CorrelationRangeWarning,1
 gas gravity 0.65,13,guzhov,out_of_correlation_domain,,,CorrelationRangeWarning;RodliftWarning,1
@@ -1554,7 +1554,7 @@ gas gravity 0.65,15,baxendell_thomas,ok,3977.973,-14.9097,,0
 gas gravity 0.65,15,fancher_brown,ok,3542.796,-24.2183,,0
 gas gravity 0.65,15,hagedorn_brown,ok,2030.563,-56.5655,CorrelationRangeWarning,0
 gas gravity 0.65,15,hagedorn_brown_modified,ok,3720.267,-20.4221,,0
-gas gravity 0.65,15,beggs_brill,ok,4534.996,-2.9947,,0
+gas gravity 0.65,15,beggs_brill,ok,4535.028,-2.9940,,0
 gas gravity 0.65,15,beggs_brill_palmer,ok,4420.186,-5.4506,,0
 gas gravity 0.65,15,orkiszewski,ok,4125.279,-11.7587,,0
 gas gravity 0.65,15,orkiszewski_modified,ok,4125.279,-11.7587,,0
@@ -1754,7 +1754,7 @@ gas gravity 0.65,23,baxendell_thomas,ok,1207.945,-26.0291,,0
 gas gravity 0.65,23,fancher_brown,ok,1009.712,-38.1683,,0
 gas gravity 0.65,23,hagedorn_brown,ok,772.798,-52.6762,CorrelationRangeWarning,0
 gas gravity 0.65,23,hagedorn_brown_modified,ok,991.029,-39.3124,,0
-gas gravity 0.65,23,beggs_brill,ok,1895.952,16.1024,,0
+gas gravity 0.65,23,beggs_brill,ok,1895.927,16.1009,,0
 gas gravity 0.65,23,beggs_brill_palmer,ok,1879.598,15.1009,,0
 gas gravity 0.65,23,orkiszewski,ok,1594.399,-2.3638,,0
 gas gravity 0.65,23,orkiszewski_modified,ok,1594.399,-2.3638,,0
@@ -1906,10 +1906,10 @@ gas gravity 0.65,29,hagedorn_brown,ok,1734.784,-62.2463,CorrelationRangeWarning,
 gas gravity 0.65,29,hagedorn_brown_modified,ok,3321.202,-27.7214,,0
 gas gravity 0.65,29,beggs_brill,ok,4303.647,-6.3407,,0
 gas gravity 0.65,29,beggs_brill_palmer,ok,4189.442,-8.8261,,0
-gas gravity 0.65,29,orkiszewski,ok,3929.756,-14.4776,,0
-gas gravity 0.65,29,orkiszewski_modified,ok,3929.756,-14.4776,,0
+gas gravity 0.65,29,orkiszewski,ok,3929.723,-14.4783,,0
+gas gravity 0.65,29,orkiszewski_modified,ok,3929.723,-14.4783,,0
 gas gravity 0.65,29,duns_ros,ok,4101.883,-10.7316,,0
-gas gravity 0.65,29,chierici,ok,4270.496,-7.0621,,0
+gas gravity 0.65,29,chierici,ok,4270.438,-7.0634,,0
 gas gravity 0.65,29,aziz_govier_fogarasi,ok,4276.638,-6.9285,,0
 gas gravity 0.65,29,pearson,ok,4218.656,-8.1903,,0
 gas gravity 0.65,29,mukherjee_brill,ok,4094.133,-10.9003,,0
@@ -1954,7 +1954,7 @@ gas gravity 0.65,31,baxendell_thomas,ok,3126.375,-29.5861,,0
 gas gravity 0.65,31,fancher_brown,ok,2640.388,-40.5318,,0
 gas gravity 0.65,31,hagedorn_brown,ok,1607.267,-63.8003,CorrelationRangeWarning,0
 gas gravity 0.65,31,hagedorn_brown_modified,ok,2787.003,-37.2297,,0
-gas gravity 0.65,31,beggs_brill,ok,3923.789,-11.6264,,0
+gas gravity 0.65,31,beggs_brill,ok,3923.848,-11.6250,,0
 gas gravity 0.65,31,beggs_brill_palmer,ok,3974.570,-10.4827,,0
 gas gravity 0.65,31,orkiszewski,ok,3622.362,-18.4153,,0
 gas gravity 0.65,31,orkiszewski_modified,ok,3622.362,-18.4153,,0
@@ -2754,12 +2754,12 @@ gas gravity 0.90,15,baxendell_thomas,ok,4082.547,-12.6728,,0
 gas gravity 0.90,15,fancher_brown,ok,3693.477,-20.9951,,0
 gas gravity 0.90,15,hagedorn_brown,ok,2620.656,-43.9432,CorrelationRangeWarning,0
 gas gravity 0.90,15,hagedorn_brown_modified,ok,3824.809,-18.1859,,0
-gas gravity 0.90,15,beggs_brill,ok,4551.537,-2.6409,,0
+gas gravity 0.90,15,beggs_brill,ok,4551.475,-2.6422,,0
 gas gravity 0.90,15,beggs_brill_palmer,ok,4445.394,-4.9114,,0
 gas gravity 0.90,15,orkiszewski,ok,4178.867,-10.6125,,0
 gas gravity 0.90,15,orkiszewski_modified,ok,4178.867,-10.6125,,0
-gas gravity 0.90,15,duns_ros,ok,4314.697,-7.7070,,0
-gas gravity 0.90,15,chierici,ok,4431.971,-5.1985,,0
+gas gravity 0.90,15,duns_ros,ok,4314.698,-7.7070,,0
+gas gravity 0.90,15,chierici,ok,4431.963,-5.1986,,0
 gas gravity 0.90,15,aziz_govier_fogarasi,ok,4439.510,-5.0372,,0
 gas gravity 0.90,15,pearson,ok,4401.721,-5.8455,,0
 gas gravity 0.90,15,mukherjee_brill,ok,4328.211,-7.4180,,0
@@ -2835,7 +2835,7 @@ gas gravity 0.90,18,orkiszewski,ok,889.438,-18.6986,,0
 gas gravity 0.90,18,orkiszewski_modified,ok,889.438,-18.6986,,0
 gas gravity 0.90,18,duns_ros,ok,960.890,-12.1673,,0
 gas gravity 0.90,18,chierici,ok,1112.660,1.7057,,0
-gas gravity 0.90,18,aziz_govier_fogarasi,ok,1123.358,2.6835,,0
+gas gravity 0.90,18,aziz_govier_fogarasi,ok,1123.323,2.6804,,0
 gas gravity 0.90,18,pearson,ok,1083.512,-0.9587,,0
 gas gravity 0.90,18,mukherjee_brill,ok,967.662,-11.5482,,0
 gas gravity 0.90,18,hasan_kabir,ok,1102.069,0.7376,,0
@@ -2929,11 +2929,11 @@ gas gravity 0.90,22,baxendell_thomas,ok,3132.306,-18.6414,,0
 gas gravity 0.90,22,fancher_brown,ok,2385.074,-38.0500,,0
 gas gravity 0.90,22,hagedorn_brown,ok,1125.437,-70.7679,CorrelationRangeWarning,0
 gas gravity 0.90,22,hagedorn_brown_modified,ok,2273.483,-40.9485,,0
-gas gravity 0.90,22,beggs_brill,ok,3627.736,-5.7731,,0
+gas gravity 0.90,22,beggs_brill,ok,3627.708,-5.7738,,0
 gas gravity 0.90,22,beggs_brill_palmer,ok,3470.605,-9.8544,,0
-gas gravity 0.90,22,orkiszewski,ok,2809.825,-27.0175,,0
-gas gravity 0.90,22,orkiszewski_modified,ok,2809.825,-27.0175,,0
-gas gravity 0.90,22,duns_ros,ok,3168.249,-17.7078,,0
+gas gravity 0.90,22,orkiszewski,ok,2809.773,-27.0189,,0
+gas gravity 0.90,22,orkiszewski_modified,ok,2809.773,-27.0189,,0
+gas gravity 0.90,22,duns_ros,ok,3168.297,-17.7066,,0
 gas gravity 0.90,22,chierici,ok,3400.171,-11.6839,,0
 gas gravity 0.90,22,aziz_govier_fogarasi,ok,3402.197,-11.6312,,0
 gas gravity 0.90,22,pearson,ok,3334.030,-13.4018,,0
@@ -2943,7 +2943,7 @@ gas gravity 0.90,22,dukler,ok,3288.880,-14.5746,CorrelationRangeWarning,1
 gas gravity 0.90,22,dukler_eaton,ok,3279.712,-14.8127,CorrelationRangeWarning,1
 gas gravity 0.90,22,dukler_hughmark,ok,3154.706,-18.0596,CorrelationRangeWarning,1
 gas gravity 0.90,22,dukler_minami,ok,3343.267,-13.1619,CorrelationRangeWarning,1
-gas gravity 0.90,22,eaton,ok,3307.470,-14.0917,CorrelationRangeWarning,1
+gas gravity 0.90,22,eaton,ok,3307.500,-14.0909,CorrelationRangeWarning,1
 gas gravity 0.90,22,lockhart_martinelli,ok,2480.704,-35.5661,CorrelationRangeWarning,1
 gas gravity 0.90,22,olujic,ok,1451.646,-62.2949,CorrelationRangeWarning,1
 gas gravity 0.90,22,guzhov,out_of_correlation_domain,,,CorrelationRangeWarning;RodliftWarning,1
@@ -3893,7 +3893,7 @@ gauge pressures,12,dukler,ok,3514.520,-4.8844,CorrelationRangeWarning,1
 gauge pressures,12,dukler_eaton,ok,3512.991,-4.9258,CorrelationRangeWarning,1
 gauge pressures,12,dukler_hughmark,ok,3450.957,-6.6047,CorrelationRangeWarning,1
 gauge pressures,12,dukler_minami,ok,3495.978,-5.3863,CorrelationRangeWarning,1
-gauge pressures,12,eaton,ok,3532.860,-4.3881,CorrelationRangeWarning,1
+gauge pressures,12,eaton,ok,3532.839,-4.3887,CorrelationRangeWarning,1
 gauge pressures,12,lockhart_martinelli,ok,3130.982,-15.2644,CorrelationRangeWarning,1
 gauge pressures,12,olujic,ok,3303.438,-10.5971,CorrelationRangeWarning,1
 gauge pressures,12,guzhov,ok,3461.934,-6.3076,CorrelationRangeWarning,1
@@ -4093,7 +4093,7 @@ gauge pressures,20,dukler,ok,2326.168,4.2190,CorrelationRangeWarning,1
 gauge pressures,20,dukler_eaton,ok,2328.404,4.3192,CorrelationRangeWarning,1
 gauge pressures,20,dukler_hughmark,ok,2197.150,-1.5614,CorrelationRangeWarning,1
 gauge pressures,20,dukler_minami,ok,2312.336,3.5993,CorrelationRangeWarning,1
-gauge pressures,20,eaton,ok,2354.816,5.5025,CorrelationRangeWarning,1
+gauge pressures,20,eaton,ok,2354.792,5.5014,CorrelationRangeWarning,1
 gauge pressures,20,lockhart_martinelli,ok,1623.746,-27.2515,CorrelationRangeWarning,1
 gauge pressures,20,olujic,ok,1826.515,-18.1669,CorrelationRangeWarning,1
 gauge pressures,20,guzhov,ok,2236.848,0.2172,CorrelationRangeWarning,1
@@ -4129,7 +4129,7 @@ gauge pressures,22,baxendell_thomas,ok,3041.884,-20.9900,,0
 gauge pressures,22,fancher_brown,ok,2256.776,-41.3824,,0
 gauge pressures,22,hagedorn_brown,ok,1084.906,-71.8206,CorrelationRangeWarning,0
 gauge pressures,22,hagedorn_brown_modified,ok,2174.618,-43.5164,,0
-gauge pressures,22,beggs_brill,ok,3635.946,-5.5598,,0
+gauge pressures,22,beggs_brill,ok,3636.016,-5.5580,,0
 gauge pressures,22,beggs_brill_palmer,ok,3497.147,-9.1650,,0
 gauge pressures,22,orkiszewski,ok,2872.355,-25.3934,,0
 gauge pressures,22,orkiszewski_modified,ok,2872.355,-25.3934,,0
@@ -4304,7 +4304,7 @@ gauge pressures,29,baxendell_thomas,ok,3621.923,-21.1769,,0
 gauge pressures,29,fancher_brown,ok,3262.378,-29.0016,,0
 gauge pressures,29,hagedorn_brown,ok,1828.690,-60.2026,CorrelationRangeWarning,0
 gauge pressures,29,hagedorn_brown_modified,ok,3459.594,-24.7096,,0
-gauge pressures,29,beggs_brill,ok,4352.222,-5.2835,,0
+gauge pressures,29,beggs_brill,ok,4352.198,-5.2840,,0
 gauge pressures,29,beggs_brill_palmer,ok,4262.312,-7.2402,,0
 gauge pressures,29,orkiszewski,ok,4036.625,-12.1518,,0
 gauge pressures,29,orkiszewski_modified,ok,4036.625,-12.1518,,0
@@ -4504,7 +4504,7 @@ gauge pressures,37,baxendell_thomas,ok,2235.856,-18.4590,,0
 gauge pressures,37,fancher_brown,ok,1972.495,-28.0636,,0
 gauge pressures,37,hagedorn_brown,ok,1470.684,-46.3646,CorrelationRangeWarning,0
 gauge pressures,37,hagedorn_brown_modified,ok,1861.264,-32.1202,,0
-gauge pressures,37,beggs_brill,ok,2924.361,6.6507,,0
+gauge pressures,37,beggs_brill,ok,2924.470,6.6546,,0
 gauge pressures,37,beggs_brill_palmer,ok,2917.679,6.4070,,0
 gauge pressures,37,orkiszewski,ok,2719.021,-0.8380,,0
 gauge pressures,37,orkiszewski_modified,ok,2719.021,-0.8380,,0
@@ -5204,7 +5204,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 1.0 °F per 100 ft,17,fancher_brown,ok,3960.089,-17.5153,,0
 1.0 °F per 100 ft,17,hagedorn_brown,ok,2665.289,-44.4847,CorrelationRangeWarning,0
 1.0 °F per 100 ft,17,hagedorn_brown_modified,ok,4094.260,-14.7207,,0
-1.0 °F per 100 ft,17,beggs_brill,ok,4406.873,-8.2093,,0
+1.0 °F per 100 ft,17,beggs_brill,ok,4406.869,-8.2093,,0
 1.0 °F per 100 ft,17,beggs_brill_palmer,ok,4435.542,-7.6121,,0
 1.0 °F per 100 ft,17,orkiszewski,ok,4324.855,-9.9176,,0
 1.0 °F per 100 ft,17,orkiszewski_modified,ok,4324.855,-9.9176,,0
@@ -5231,8 +5231,8 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 1.0 °F per 100 ft,18,hagedorn_brown_modified,ok,370.906,-66.0963,,0
 1.0 °F per 100 ft,18,beggs_brill,ok,1336.151,22.1344,,0
 1.0 °F per 100 ft,18,beggs_brill_palmer,ok,1251.805,14.4245,,0
-1.0 °F per 100 ft,18,orkiszewski,ok,888.568,-18.7781,,0
-1.0 °F per 100 ft,18,orkiszewski_modified,ok,888.568,-18.7781,,0
+1.0 °F per 100 ft,18,orkiszewski,ok,888.608,-18.7744,,0
+1.0 °F per 100 ft,18,orkiszewski_modified,ok,888.608,-18.7744,,0
 1.0 °F per 100 ft,18,duns_ros,ok,959.995,-12.2491,,0
 1.0 °F per 100 ft,18,chierici,ok,1106.401,1.1335,,0
 1.0 °F per 100 ft,18,aziz_govier_fogarasi,ok,1114.893,1.9097,,0
@@ -5293,14 +5293,14 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 1.0 °F per 100 ft,20,dukler_eaton,ok,2357.565,5.6257,CorrelationRangeWarning,1
 1.0 °F per 100 ft,20,dukler_hughmark,ok,2234.758,0.1235,CorrelationRangeWarning,1
 1.0 °F per 100 ft,20,dukler_minami,ok,2344.369,5.0344,CorrelationRangeWarning,1
-1.0 °F per 100 ft,20,eaton,ok,2378.835,6.5786,CorrelationRangeWarning,1
+1.0 °F per 100 ft,20,eaton,ok,2378.771,6.5757,CorrelationRangeWarning,1
 1.0 °F per 100 ft,20,lockhart_martinelli,ok,1685.522,-24.4838,CorrelationRangeWarning,1
 1.0 °F per 100 ft,20,olujic,ok,1865.824,-16.4057,CorrelationRangeWarning,1
 1.0 °F per 100 ft,20,guzhov,ok,2263.352,1.4047,CorrelationRangeWarning,1
 1.0 °F per 100 ft,20,yocum,ok,1800.410,-19.3365,CorrelationRangeWarning,1
 1.0 °F per 100 ft,20,oliemans,ok,1662.148,-25.5310,CorrelationRangeWarning,1
 1.0 °F per 100 ft,21,poettmann_carpenter,ok,3373.326,-7.7318,,0
-1.0 °F per 100 ft,21,baxendell_thomas,ok,3354.731,-8.2404,,0
+1.0 °F per 100 ft,21,baxendell_thomas,ok,3354.708,-8.2410,,0
 1.0 °F per 100 ft,21,fancher_brown,ok,2712.965,-25.7942,CorrelationRangeWarning,0
 1.0 °F per 100 ft,21,hagedorn_brown,ok,1118.678,-69.4016,CorrelationRangeWarning,0
 1.0 °F per 100 ft,21,hagedorn_brown_modified,ok,2496.005,-31.7285,,0
@@ -5329,11 +5329,11 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 1.0 °F per 100 ft,22,fancher_brown,ok,2377.850,-38.2377,,0
 1.0 °F per 100 ft,22,hagedorn_brown,ok,1130.877,-70.6266,CorrelationRangeWarning,0
 1.0 °F per 100 ft,22,hagedorn_brown_modified,ok,2272.519,-40.9735,,0
-1.0 °F per 100 ft,22,beggs_brill,ok,3679.147,-4.4377,,0
+1.0 °F per 100 ft,22,beggs_brill,ok,3679.168,-4.4372,,0
 1.0 °F per 100 ft,22,beggs_brill_palmer,ok,3515.602,-8.6857,,0
 1.0 °F per 100 ft,22,orkiszewski,ok,2824.894,-26.6261,,0
 1.0 °F per 100 ft,22,orkiszewski_modified,ok,2824.894,-26.6261,,0
-1.0 °F per 100 ft,22,duns_ros,ok,3187.316,-17.2126,,0
+1.0 °F per 100 ft,22,duns_ros,ok,3187.332,-17.2122,,0
 1.0 °F per 100 ft,22,chierici,ok,3429.371,-10.9254,,0
 1.0 °F per 100 ft,22,aziz_govier_fogarasi,ok,3432.394,-10.8469,,0
 1.0 °F per 100 ft,22,pearson,ok,3361.264,-12.6945,,0
@@ -5468,7 +5468,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 1.0 °F per 100 ft,27,dukler_eaton,ok,2420.341,-11.0169,CorrelationRangeWarning,1
 1.0 °F per 100 ft,27,dukler_hughmark,ok,2497.298,-8.1876,CorrelationRangeWarning,1
 1.0 °F per 100 ft,27,dukler_minami,ok,2417.112,-11.1356,CorrelationRangeWarning,1
-1.0 °F per 100 ft,27,eaton,ok,2439.215,-10.3230,CorrelationRangeWarning,1
+1.0 °F per 100 ft,27,eaton,ok,2439.087,-10.3277,CorrelationRangeWarning,1
 1.0 °F per 100 ft,27,lockhart_martinelli,ok,2523.051,-7.2408,CorrelationRangeWarning,1
 1.0 °F per 100 ft,27,olujic,ok,2356.085,-13.3792,CorrelationRangeWarning,1
 1.0 °F per 100 ft,27,guzhov,ok,2315.763,-14.8617,CorrelationRangeWarning,1
@@ -5504,7 +5504,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 1.0 °F per 100 ft,29,fancher_brown,ok,3311.237,-27.9383,,0
 1.0 °F per 100 ft,29,hagedorn_brown,ok,1957.313,-57.4034,CorrelationRangeWarning,0
 1.0 °F per 100 ft,29,hagedorn_brown_modified,ok,3513.648,-23.5332,,0
-1.0 °F per 100 ft,29,beggs_brill,ok,4410.092,-4.0241,,0
+1.0 °F per 100 ft,29,beggs_brill,ok,4410.031,-4.0254,,0
 1.0 °F per 100 ft,29,beggs_brill_palmer,ok,4289.058,-6.6581,,0
 1.0 °F per 100 ft,29,orkiszewski,ok,4030.992,-12.2744,,0
 1.0 °F per 100 ft,29,orkiszewski_modified,ok,4030.992,-12.2744,,0
@@ -6304,7 +6304,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 2.0 °F per 100 ft,13,fancher_brown,ok,3055.518,-29.5801,CorrelationRangeWarning,0
 2.0 °F per 100 ft,13,hagedorn_brown,ok,1850.824,-57.3444,CorrelationRangeWarning,0
 2.0 °F per 100 ft,13,hagedorn_brown_modified,ok,3116.615,-28.1720,CorrelationRangeWarning,0
-2.0 °F per 100 ft,13,beggs_brill,ok,3927.970,-9.4729,CorrelationRangeWarning,0
+2.0 °F per 100 ft,13,beggs_brill,ok,3927.947,-9.4735,CorrelationRangeWarning,0
 2.0 °F per 100 ft,13,beggs_brill_palmer,ok,3782.285,-12.8305,CorrelationRangeWarning,0
 2.0 °F per 100 ft,13,orkiszewski,ok,3476.758,-19.8719,CorrelationRangeWarning,0
 2.0 °F per 100 ft,13,orkiszewski_modified,ok,3476.758,-19.8719,CorrelationRangeWarning,0
@@ -6318,7 +6318,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 2.0 °F per 100 ft,13,dukler_eaton,ok,3832.165,-11.6809,CorrelationRangeWarning,1
 2.0 °F per 100 ft,13,dukler_hughmark,ok,3721.965,-14.2207,CorrelationRangeWarning,1
 2.0 °F per 100 ft,13,dukler_minami,ok,3862.169,-10.9894,CorrelationRangeWarning,1
-2.0 °F per 100 ft,13,eaton,ok,3863.196,-10.9658,CorrelationRangeWarning,1
+2.0 °F per 100 ft,13,eaton,ok,3863.079,-10.9684,CorrelationRangeWarning,1
 2.0 °F per 100 ft,13,lockhart_martinelli,ok,3404.704,-21.5325,CorrelationRangeWarning,1
 2.0 °F per 100 ft,13,olujic,ok,2857.669,-34.1399,CorrelationRangeWarning,1
 2.0 °F per 100 ft,13,guzhov,out_of_correlation_domain,,,CorrelationRangeWarning;RodliftWarning,1
@@ -6358,7 +6358,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 2.0 °F per 100 ft,15,beggs_brill_palmer,ok,4360.115,-6.7355,CorrelationRangeWarning,0
 2.0 °F per 100 ft,15,orkiszewski,ok,4077.942,-12.7713,CorrelationRangeWarning,0
 2.0 °F per 100 ft,15,orkiszewski_modified,ok,4077.942,-12.7713,CorrelationRangeWarning,0
-2.0 °F per 100 ft,15,duns_ros,ok,4212.096,-9.9017,CorrelationRangeWarning,0
+2.0 °F per 100 ft,15,duns_ros,ok,4212.103,-9.9015,CorrelationRangeWarning,0
 2.0 °F per 100 ft,15,chierici,ok,4338.265,-7.2029,CorrelationRangeWarning,0
 2.0 °F per 100 ft,15,aziz_govier_fogarasi,ok,4346.340,-7.0302,CorrelationRangeWarning,0
 2.0 °F per 100 ft,15,pearson,ok,4307.638,-7.8580,CorrelationRangeWarning,0
@@ -6368,7 +6368,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 2.0 °F per 100 ft,15,dukler_eaton,ok,4266.779,-8.7320,CorrelationRangeWarning,1
 2.0 °F per 100 ft,15,dukler_hughmark,ok,4173.957,-10.7175,CorrelationRangeWarning,1
 2.0 °F per 100 ft,15,dukler_minami,ok,4299.891,-8.0237,CorrelationRangeWarning,1
-2.0 °F per 100 ft,15,eaton,ok,4306.181,-7.8892,CorrelationRangeWarning,1
+2.0 °F per 100 ft,15,eaton,ok,4306.134,-7.8902,CorrelationRangeWarning,1
 2.0 °F per 100 ft,15,lockhart_martinelli,ok,3840.422,-17.8519,CorrelationRangeWarning,1
 2.0 °F per 100 ft,15,olujic,ok,3137.055,-32.8972,CorrelationRangeWarning,1
 2.0 °F per 100 ft,15,guzhov,out_of_correlation_domain,,,CorrelationRangeWarning;RodliftWarning,1
@@ -6379,7 +6379,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 2.0 °F per 100 ft,16,fancher_brown,ok,2420.860,14.0839,,0
 2.0 °F per 100 ft,16,hagedorn_brown,ok,1278.770,-39.7375,CorrelationRangeWarning,0
 2.0 °F per 100 ft,16,hagedorn_brown_modified,ok,2530.760,19.2630,,0
-2.0 °F per 100 ft,16,beggs_brill,ok,3311.712,56.0656,,0
+2.0 °F per 100 ft,16,beggs_brill,ok,3311.543,56.0576,,0
 2.0 °F per 100 ft,16,beggs_brill_palmer,ok,3315.779,56.2572,,0
 2.0 °F per 100 ft,16,orkiszewski,ok,3103.056,46.2326,,0
 2.0 °F per 100 ft,16,orkiszewski_modified,ok,3103.056,46.2326,,0
@@ -6433,7 +6433,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 2.0 °F per 100 ft,18,beggs_brill_palmer,ok,1235.275,12.9137,,0
 2.0 °F per 100 ft,18,orkiszewski,ok,833.902,-23.7749,,0
 2.0 °F per 100 ft,18,orkiszewski_modified,ok,833.902,-23.7749,,0
-2.0 °F per 100 ft,18,duns_ros,ok,901.887,-17.5606,,0
+2.0 °F per 100 ft,18,duns_ros,ok,901.903,-17.5591,,0
 2.0 °F per 100 ft,18,chierici,ok,1072.043,-2.0070,,0
 2.0 °F per 100 ft,18,aziz_govier_fogarasi,ok,1086.869,-0.6518,,0
 2.0 °F per 100 ft,18,pearson,ok,1044.352,-4.5382,,0
@@ -6493,7 +6493,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 2.0 °F per 100 ft,20,dukler_eaton,ok,2270.159,1.7097,CorrelationRangeWarning,1
 2.0 °F per 100 ft,20,dukler_hughmark,ok,2121.982,-4.9291,CorrelationRangeWarning,1
 2.0 °F per 100 ft,20,dukler_minami,ok,2253.810,0.9771,CorrelationRangeWarning,1
-2.0 °F per 100 ft,20,eaton,ok,2305.118,3.2759,CorrelationRangeWarning,1
+2.0 °F per 100 ft,20,eaton,ok,2305.167,3.2781,CorrelationRangeWarning,1
 2.0 °F per 100 ft,20,lockhart_martinelli,ok,1556.697,-30.2555,CorrelationRangeWarning,1
 2.0 °F per 100 ft,20,olujic,ok,1724.071,-22.7567,CorrelationRangeWarning,1
 2.0 °F per 100 ft,20,guzhov,ok,2172.061,-2.6855,CorrelationRangeWarning,1
@@ -6529,10 +6529,10 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 2.0 °F per 100 ft,22,fancher_brown,ok,2033.847,-47.1728,CorrelationRangeWarning,0
 2.0 °F per 100 ft,22,hagedorn_brown,ok,1017.580,-73.5694,CorrelationRangeWarning,0
 2.0 °F per 100 ft,22,hagedorn_brown_modified,ok,1887.154,-50.9830,CorrelationRangeWarning,0
-2.0 °F per 100 ft,22,beggs_brill,ok,3532.837,-8.2380,CorrelationRangeWarning,0
+2.0 °F per 100 ft,22,beggs_brill,ok,3532.836,-8.2380,CorrelationRangeWarning,0
 2.0 °F per 100 ft,22,beggs_brill_palmer,ok,3371.854,-12.4194,CorrelationRangeWarning,0
-2.0 °F per 100 ft,22,orkiszewski,ok,2640.668,-31.4112,CorrelationRangeWarning,0
-2.0 °F per 100 ft,22,orkiszewski_modified,ok,2640.668,-31.4112,CorrelationRangeWarning,0
+2.0 °F per 100 ft,22,orkiszewski,ok,2640.740,-31.4094,CorrelationRangeWarning,0
+2.0 °F per 100 ft,22,orkiszewski_modified,ok,2640.740,-31.4094,CorrelationRangeWarning,0
 2.0 °F per 100 ft,22,duns_ros,ok,2989.695,-22.3456,CorrelationRangeWarning,0
 2.0 °F per 100 ft,22,chierici,ok,3268.906,-15.0934,CorrelationRangeWarning,0
 2.0 °F per 100 ft,22,aziz_govier_fogarasi,ok,3272.059,-15.0115,CorrelationRangeWarning,0
@@ -6554,7 +6554,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 2.0 °F per 100 ft,23,fancher_brown,ok,1030.071,-36.9216,,0
 2.0 °F per 100 ft,23,hagedorn_brown,ok,772.956,-52.6665,CorrelationRangeWarning,0
 2.0 °F per 100 ft,23,hagedorn_brown_modified,ok,1023.804,-37.3053,,0
-2.0 °F per 100 ft,23,beggs_brill,ok,1871.156,14.5840,,0
+2.0 °F per 100 ft,23,beggs_brill,ok,1871.113,14.5813,,0
 2.0 °F per 100 ft,23,beggs_brill_palmer,ok,1867.626,14.3678,,0
 2.0 °F per 100 ft,23,orkiszewski,ok,1600.667,-1.9800,,0
 2.0 °F per 100 ft,23,orkiszewski_modified,ok,1600.667,-1.9800,,0
@@ -6829,7 +6829,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 2.0 °F per 100 ft,34,fancher_brown,ok,2848.397,-36.8146,CorrelationRangeWarning,0
 2.0 °F per 100 ft,34,hagedorn_brown,ok,1793.613,-60.2127,CorrelationRangeWarning,0
 2.0 °F per 100 ft,34,hagedorn_brown_modified,ok,3006.698,-33.3031,CorrelationRangeWarning,0
-2.0 °F per 100 ft,34,beggs_brill,ok,3863.190,-14.3037,CorrelationRangeWarning,0
+2.0 °F per 100 ft,34,beggs_brill,ok,3863.310,-14.3010,CorrelationRangeWarning,0
 2.0 °F per 100 ft,34,beggs_brill_palmer,ok,4007.924,-11.0931,CorrelationRangeWarning,0
 2.0 °F per 100 ft,34,orkiszewski,ok,3714.317,-17.6061,CorrelationRangeWarning,0
 2.0 °F per 100 ft,34,orkiszewski_modified,ok,3714.317,-17.6061,CorrelationRangeWarning,0
@@ -6908,7 +6908,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 2.0 °F per 100 ft,37,beggs_brill_palmer,ok,2828.787,3.1651,,0
 2.0 °F per 100 ft,37,orkiszewski,ok,2627.033,-4.1928,,0
 2.0 °F per 100 ft,37,orkiszewski_modified,ok,2627.033,-4.1928,,0
-2.0 °F per 100 ft,37,duns_ros,ok,2591.813,-5.4773,,0
+2.0 °F per 100 ft,37,duns_ros,ok,2591.816,-5.4772,,0
 2.0 °F per 100 ft,37,chierici,ok,2927.740,6.7739,,0
 2.0 °F per 100 ft,37,aziz_govier_fogarasi,ok,2920.597,6.5134,,0
 2.0 °F per 100 ft,37,pearson,ok,2847.751,3.8567,,0
@@ -7508,8 +7508,8 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 120 °F at the top,13,beggs_brill_palmer,ok,3790.295,-12.6459,,0
 120 °F at the top,13,orkiszewski,ok,3551.627,-18.1464,,0
 120 °F at the top,13,orkiszewski_modified,ok,3551.627,-18.1464,,0
-120 °F at the top,13,duns_ros,ok,3736.899,-13.8765,,0
-120 °F at the top,13,chierici,ok,3896.680,-10.1940,,0
+120 °F at the top,13,duns_ros,ok,3736.897,-13.8765,,0
+120 °F at the top,13,chierici,ok,3896.727,-10.1930,,0
 120 °F at the top,13,aziz_govier_fogarasi,ok,3894.427,-10.2460,,0
 120 °F at the top,13,pearson,ok,3842.201,-11.4496,,0
 120 °F at the top,13,mukherjee_brill,ok,3800.643,-12.4074,,0
@@ -7579,7 +7579,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 120 °F at the top,16,fancher_brown,ok,2447.026,15.3169,,0
 120 °F at the top,16,hagedorn_brown,ok,1291.862,-39.1205,CorrelationRangeWarning,0
 120 °F at the top,16,hagedorn_brown_modified,ok,2526.750,19.0740,,0
-120 °F at the top,16,beggs_brill,ok,3328.774,56.8696,,0
+120 °F at the top,16,beggs_brill,ok,3328.662,56.8644,,0
 120 °F at the top,16,beggs_brill_palmer,ok,3320.701,56.4892,,0
 120 °F at the top,16,orkiszewski,ok,3100.388,46.1069,,0
 120 °F at the top,16,orkiszewski_modified,ok,3100.388,46.1069,,0
@@ -7693,7 +7693,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 120 °F at the top,20,dukler_eaton,ok,2257.073,1.1233,CorrelationRangeWarning,1
 120 °F at the top,20,dukler_hughmark,ok,2117.282,-5.1397,CorrelationRangeWarning,1
 120 °F at the top,20,dukler_minami,ok,2246.889,0.6671,CorrelationRangeWarning,1
-120 °F at the top,20,eaton,ok,2285.588,2.4009,CorrelationRangeWarning,1
+120 °F at the top,20,eaton,ok,2285.595,2.4012,CorrelationRangeWarning,1
 120 °F at the top,20,lockhart_martinelli,ok,1565.699,-29.8522,CorrelationRangeWarning,1
 120 °F at the top,20,olujic,ok,1727.917,-22.5844,CorrelationRangeWarning,1
 120 °F at the top,20,guzhov,ok,2165.956,-2.9589,CorrelationRangeWarning,1
@@ -7706,8 +7706,8 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 120 °F at the top,21,hagedorn_brown_modified,ok,2220.125,-39.2745,,0
 120 °F at the top,21,beggs_brill,ok,3706.211,1.3734,,0
 120 °F at the top,21,beggs_brill_palmer,ok,3591.828,-1.7553,,0
-120 °F at the top,21,orkiszewski,ok,3113.915,-14.8273,,0
-120 °F at the top,21,orkiszewski_modified,ok,3113.915,-14.8273,,0
+120 °F at the top,21,orkiszewski,ok,3113.807,-14.8302,,0
+120 °F at the top,21,orkiszewski_modified,ok,3113.807,-14.8302,,0
 120 °F at the top,21,duns_ros,ok,3190.377,-12.7358,,0
 120 °F at the top,21,chierici,ok,3419.340,-6.4732,,0
 120 °F at the top,21,aziz_govier_fogarasi,ok,3429.643,-6.1914,,0
@@ -7733,7 +7733,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 120 °F at the top,22,beggs_brill_palmer,ok,3379.984,-12.2082,,0
 120 °F at the top,22,orkiszewski,ok,2735.167,-28.9567,,0
 120 °F at the top,22,orkiszewski_modified,ok,2735.167,-28.9567,,0
-120 °F at the top,22,duns_ros,ok,3020.625,-21.5422,,0
+120 °F at the top,22,duns_ros,ok,3020.557,-21.5440,,0
 120 °F at the top,22,chierici,ok,3291.492,-14.5067,,0
 120 °F at the top,22,aziz_govier_fogarasi,ok,3293.498,-14.4546,,0
 120 °F at the top,22,pearson,ok,3216.417,-16.4567,,0
@@ -7743,7 +7743,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 120 °F at the top,22,dukler_eaton,ok,3131.564,-18.6607,CorrelationRangeWarning,1
 120 °F at the top,22,dukler_hughmark,ok,2977.073,-22.6734,CorrelationRangeWarning,1
 120 °F at the top,22,dukler_minami,ok,3208.745,-16.6560,CorrelationRangeWarning,1
-120 °F at the top,22,eaton,ok,3180.980,-17.3771,CorrelationRangeWarning,1
+120 °F at the top,22,eaton,ok,3180.948,-17.3780,CorrelationRangeWarning,1
 120 °F at the top,22,lockhart_martinelli,ok,2207.165,-42.6710,CorrelationRangeWarning,1
 120 °F at the top,22,olujic,ok,1163.345,-69.7833,CorrelationRangeWarning,1
 120 °F at the top,22,guzhov,out_of_correlation_domain,,,CorrelationRangeWarning;RodliftWarning,1
@@ -7904,7 +7904,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 120 °F at the top,29,fancher_brown,ok,3087.129,-32.8155,,0
 120 °F at the top,29,hagedorn_brown,ok,1739.903,-62.1349,CorrelationRangeWarning,0
 120 °F at the top,29,hagedorn_brown_modified,ok,3287.571,-28.4533,CorrelationRangeWarning,0
-120 °F at the top,29,beggs_brill,ok,4274.667,-6.9713,,0
+120 °F at the top,29,beggs_brill,ok,4274.641,-6.9719,,0
 120 °F at the top,29,beggs_brill_palmer,ok,4145.997,-9.7716,,0
 120 °F at the top,29,orkiszewski,ok,3982.209,-13.3360,,0
 120 °F at the top,29,orkiszewski_modified,ok,3982.209,-13.3360,,0
@@ -8033,7 +8033,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 120 °F at the top,34,beggs_brill_palmer,ok,4018.380,-10.8611,,0
 120 °F at the top,34,orkiszewski,ok,3739.621,-17.0448,,0
 120 °F at the top,34,orkiszewski_modified,ok,3739.621,-17.0448,,0
-120 °F at the top,34,duns_ros,ok,3554.305,-21.1556,,0
+120 °F at the top,34,duns_ros,ok,3554.365,-21.1543,,0
 120 °F at the top,34,chierici,ok,3790.685,-15.9121,,0
 120 °F at the top,34,aziz_govier_fogarasi,ok,3799.475,-15.7171,,0
 120 °F at the top,34,pearson,ok,3783.363,-16.0745,CorrelationRangeWarning,0
@@ -8184,7 +8184,7 @@ gauge pressures,48,oliemans,ok,2717.107,-9.4298,CorrelationRangeWarning,1
 120 °F at the top,40,orkiszewski,ok,2784.208,-4.8134,,0
 120 °F at the top,40,orkiszewski_modified,ok,2784.208,-4.8134,,0
 120 °F at the top,40,duns_ros,ok,2614.154,-10.6272,,0
-120 °F at the top,40,chierici,ok,2787.383,-4.7049,,0
+120 °F at the top,40,chierici,ok,2787.435,-4.7031,,0
 120 °F at the top,40,aziz_govier_fogarasi,ok,2816.763,-3.7004,,0
 120 °F at the top,40,pearson,ok,2840.616,-2.8849,,0
 120 °F at the top,40,mukherjee_brill,ok,2517.928,-13.9170,,0

@@ -6,8 +6,8 @@ readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
 dependencies = [
-    # main of rodlift after #360, until 1.0.0 is on PyPI
-    "rodlift @ git+https://github.com/andrefellipe/rodlift@8bc53edd782e1734c11c43236435b915b80d29af",
+    # the release that the files of results/ were computed with
+    "rodlift==1.0.0",
 ]
 
 [dependency-groups]
