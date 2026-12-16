@@ -8,9 +8,16 @@ authors:
   - given-names: Andre
     family-names: Fellipe
     orcid: "https://orcid.org/0009-0003-1938-3435"
+abstract: >-
+  The 25 pressure-gradient methods of rodlift against the measured pressures of 71
+  flowing oil wells from two published tables (Aziz, Govier and Fogarasi, 1972;
+  Chierici, Ciucci and Sclocchi, 1974): the transcribed data, every assumption varied,
+  and rodlift's errors beside those that the papers print. The study installs rodlift as
+  a user does, and its continuous integration computes every number again.
 repository-code: "https://github.com/andrefellipe/rodlift-well-study"
 license: Apache-2.0
 version: 0.1.0
+date-released: "2026-12-16"
 keywords:
   - petroleum engineering
   - multiphase flow
