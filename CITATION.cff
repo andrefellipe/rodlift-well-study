@@ -17,7 +17,7 @@ abstract: >-
 repository-code: "https://github.com/andrefellipe/rodlift-well-study"
 license: Apache-2.0
 version: 0.1.0
-date-released: "2026-12-17"
+date-released: "2026-12-18"
 keywords:
   - petroleum engineering
   - multiphase flow
