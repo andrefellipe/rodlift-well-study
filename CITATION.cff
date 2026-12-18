@@ -16,6 +16,10 @@ abstract: >-
   a user does, and its continuous integration computes every number again.
 repository-code: "https://github.com/andrefellipe/rodlift-well-study"
 license: Apache-2.0
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25386602
+    description: All versions (resolves to the latest release)
 version: 0.1.0
 date-released: "2026-12-18"
 keywords:
