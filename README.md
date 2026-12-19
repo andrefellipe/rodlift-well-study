@@ -1,5 +1,7 @@
 # rodlift well study
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25386602.svg)](https://doi.org/10.5281/zenodo.25386602)
+
 How close do the 25 pressure-gradient methods of
 [rodlift](https://github.com/andrefellipe/rodlift) come to the measured pressures of
 flowing oil wells? This repository answers that for two published sets of wells. It uses
@@ -231,7 +233,10 @@ The papers of the tables are in [`data/README.md`](data/README.md). The two othe
 ## Citing
 
 Cite this repository as [`CITATION.cff`](CITATION.cff) says, and the papers of the wells
-that you use, as [`data/README.md`](data/README.md) lists them.
+that you use, as [`data/README.md`](data/README.md) lists them. Its releases are archived
+on Zenodo: [10.5281/zenodo.25386602](https://doi.org/10.5281/zenodo.25386602) names every
+version and resolves to the latest, and
+[10.5281/zenodo.25386603](https://doi.org/10.5281/zenodo.25386603) is the release 0.1.0.
 
 ## License
 
