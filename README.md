@@ -275,7 +275,8 @@ uv run pytest                        # checks of the tables, of the comparison a
 
 The traverses are shared among the processors of the machine, or among as many processes
 as `--processes` says, and the results do not depend on it. With 12 processes on a
-laptop, `run` takes about 10 minutes; `check` takes about one.
+laptop, `run` and `check --all` take about 10 minutes each, and `check` about one. On the
+machines of the CI, `check` has taken 5 to 12 minutes, and `check --all` two hours.
 
 The CI runs `check` on every change, and `check --all` after every change of `main`, so
 the files of `results/` are those that the pinned rodlift computes. `check` compares each

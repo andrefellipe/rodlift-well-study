@@ -30,12 +30,13 @@ jobs:
       # results/, and the tables with the files
       - run: uv run python -m study check
 
-  # The same with every draw. It takes longer than a change should wait for, so it runs
-  # after a change of main and when it is started by hand.
+  # The same with every draw. It takes longer than a change should wait for (1 h 59 min
+  # when it was first run, on 2026-12-24), so it runs after a change of main and when it
+  # is started by hand. The limit is twice that time.
   every-draw:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
