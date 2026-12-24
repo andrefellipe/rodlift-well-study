@@ -16,7 +16,7 @@ import rodlift
 from rodlift.flow import CorrelationMethod
 
 from study import METHODS, RODLIFT_VERSION
-from study.results import differences
+from study.results import FILES, Rows, differences
 from study.wells import aziz, chierici, espanol
 
 
@@ -120,9 +120,8 @@ def test_the_methods_are_those_of_rodlift() -> None:
 
 def test_a_difference_in_the_last_digits_is_not_a_change() -> None:
     row = {"case": "base", "well": "1", "method": "duns_ros", "status": "ok", "warnings": ""}
-    old = {"aziz": [{**row, "bhp_psi": "1000.000", "error_pct": "1.0000"}]}
-    for name in ("chierici", "fluids"):
-        old[name] = []
+    old: dict[str, Rows] = {name: [] for name in FILES}
+    old["aziz"] = [{**row, "bhp_psi": "1000.000", "error_pct": "1.0000"}]
     # as macOS and Linux differ: 6e-5 of the pressure
     same = {**old, "aziz": [{**row, "bhp_psi": "1000.060", "error_pct": "1.0060"}]}
     moved = {**old, "aziz": [{**row, "bhp_psi": "1001.000", "error_pct": "1.3000"}]}

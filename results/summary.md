@@ -117,6 +117,65 @@ in every well that a vertical pipe is outside its range of inclinations.
 | `guzhov` † | 8.4 (34) | 8.4 (34) | 8.5 (36) | 8.3 (36) | 8.2 (34) | 8.6 (34) | 8.4 (34) |
 | *closest* | `aziz_govier_fogarasi` | `chierici` | `beggs_brill_palmer` | `pearson` | `aziz_govier_fogarasi` | `aziz_govier_fogarasi` | `aziz_govier_fogarasi` |
 
+### What the paper does not give, drawn 200 times
+
+The cases above change one assumption at a time. Here the three that are numbers
+change together, 200 times. Each draw takes a gas gravity of 0.65 to 0.90, a wellhead
+temperature of 70 to 120 °F and a temperature gradient of 1.0 to 2.0 °F per 100 ft,
+each as likely anywhere between its two ends, and independent of the other two. The
+ends are those of the variations above, and 70 °F is the temperature that the
+study takes for the surface. The pressures stay absolute. What each draw takes is in
+`aziz_draws.csv`: the numbers of NumPy's PCG64 generator with the seed 1972.
+
+In each draw, the mean absolute error of a method is that of the 44 wells, and
+the methods that give a pressure in every well are ranked by it. The table gives that
+error in the base case, the value that half of the draws are below, and the two that
+5 % and 95 % of them are below; then the draws where the method is the closest of all
+and among the three closest, and its best and worst place in a draw. In brackets:
+after the base case, the wells in which the method gave a pressure, where it gave none
+in some; after the middle value, the draws in which it has a place, where it has none
+in some. The error of each well in each draw is in `aziz_draw_errors.csv`.
+
+| Method | Base case | Half of the draws below | 90 % of the draws between | The closest, draws of 200 | Among the three closest | Places |
+|---|--:|--:|--:|--:|--:|--:|
+| `aziz_govier_fogarasi` | 8.4 | 8.5 | 8.2–9.0 | 107 | 193 | 1–4 |
+| `pearson` | 8.5 | 8.5 | 8.2–9.0 | 31 | 177 | 1–4 |
+| `chierici` | 8.5 | 8.7 | 8.3–9.1 | 1 | 92 | 1–5 |
+| `beggs_brill_palmer` | 8.7 | 8.6 | 8.0–9.3 | 56 | 108 | 1–5 |
+| `beggs_brill` | 8.9 | 8.8 | 8.4–9.3 | 5 | 30 | 1–8 |
+| `hasan_kabir` | 9.1 | 9.2 | 8.7–9.9 | 0 | 0 | 5–9 |
+| `dukler_minami` † | 9.1 | 9.2 | 8.9–9.8 | 0 | 0 | 5–8 |
+| `eaton` † | 9.3 | 9.4 | 9.0–9.7 | 0 | 0 | 6–12 |
+| `dukler_eaton` † | 9.4 | 9.5 | 9.1–9.9 | 0 | 0 | 7–10 |
+| `duns_ros` | 10.3 | 10.4 | 9.4–12.0 | 0 | 0 | 10–14 |
+| `orkiszewski_modified` | 10.4 | 10.5 | 9.5–11.6 | 0 | 0 | 10–14 |
+| `dukler_hughmark` † | 10.4 | 10.6 | 9.5–12.3 | 0 | 0 | 11–15 |
+| `orkiszewski` | 10.4 | 10.5 | 9.4–11.8 | 0 | 0 | 8–15 |
+| `dukler` † | 10.4 | 10.5 | 9.8–11.5 | 0 | 0 | 10–15 |
+| `mukherjee_brill` | 10.6 | 10.6 | 10.0–11.7 | 0 | 0 | 10–16 |
+| `poettmann_carpenter` | 12.4 | 12.3 | 10.4–14.5 | 0 | 0 | 15–16 |
+| `baxendell_thomas` | 13.4 | 13.3 | 11.2–15.7 | 0 | 0 | 17 |
+| `hagedorn_brown_modified` | 18.3 | 18.2 | 15.4–21.8 | 0 | 0 | 18 |
+| `fancher_brown` | 19.9 | 19.8 | 16.2–23.2 | 0 | 0 | 19 |
+| `olujic` † | 24.0 | 23.8 | 19.8–27.6 | 0 | 0 | 20 |
+| `lockhart_martinelli` † | 25.1 | 25.4 | 22.0–28.8 | 0 | 0 | 21–23 |
+| `oliemans` † | 25.2 | 25.3 | 21.6–29.0 | 0 | 0 | 21–23 |
+| `yocum` † | 25.3 | 25.1 | 20.9–29.0 | 0 | 0 | 21–23 |
+| `hagedorn_brown` | 41.2 | 41.0 | 36.5–45.2 | 0 | 0 | 24 |
+| `guzhov` † | 8.4 (34) | – | – | – | – | – |
+
+How much do the methods differ in a well, and how much do the assumptions move them?
+For each well, the errors of the methods in the draws make a table, a row for each
+method and a column for each draw. The sum of the squares of its distances from its
+mean splits in three: what the means of the rows have, what the means of the columns
+have, and a rest, where a method answers to a draw otherwise than the others do. The
+shares below are those of the sums over the 44 wells.
+
+| Methods | Between the methods, % | Between the draws, % | The two together, % |
+|---|--:|--:|--:|
+| The 24 that give a pressure in every well of every draw | 96.6 | 2.4 | 1.0 |
+| The 5 that are the closest in at least one draw | 85.0 | 13.2 | 1.8 |
+
 ### rodlift against the errors that the paper prints, base case
 
 Table 1 prints, for each well, the error of four methods: the authors' own, that of

@@ -4,14 +4,20 @@ from __future__ import annotations
 
 import csv
 import math
-from collections.abc import Iterable
+import multiprocessing
+from collections.abc import Callable, Iterable, Iterator
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from study import METHODS
 from study.compute import (
     AZIZ_CASES,
+    AZIZ_LIMITS,
     CHIERICI_CASES,
+    DRAWS,
     aziz_bottom_pressure,
+    aziz_draws,
+    aziz_error,
     chierici_bottom_pressure,
     chierici_fluid_check,
 )
@@ -36,7 +42,18 @@ FLUID_FIELDS = (
     "muo_measured_cp",
     "muo_rodlift_cp",
 )
-FILES = {"aziz": AZIZ_FIELDS, "chierici": CHIERICI_FIELDS, "fluids": FLUID_FIELDS}
+#: What each draw takes for the three things that Table 1 does not give.
+DRAW_FIELDS = ("draw", *AZIZ_LIMITS)
+#: The error of each method in a well with the assumptions of a draw, %; empty where the
+#: method gives no pressure. A row is one well of one draw.
+DRAW_ERROR_FIELDS = ("draw", "well", *METHODS)
+FILES = {
+    "aziz": AZIZ_FIELDS,
+    "chierici": CHIERICI_FIELDS,
+    "fluids": FLUID_FIELDS,
+    "aziz_draws": DRAW_FIELDS,
+    "aziz_draw_errors": DRAW_ERROR_FIELDS,
+}
 #: Columns compared as numbers, with the largest difference that is not a change. A
 #: traverse is accurate to its steps, whose error rodlift estimates at 1e-4 of the
 #: pressure: the same traverse on two platforms agrees to about 1e-4, not to the last
@@ -51,6 +68,8 @@ ABSOLUTE = {
     "rs_rodlift": 2e-4,
     "bo_rodlift": 2e-6,
     "muo_rodlift_cp": 2e-6,
+    # the errors of the draws, a column for each method
+    **dict.fromkeys(METHODS, 0.2),
 }
 
 
@@ -58,66 +77,152 @@ def _number(value: float, digits: int) -> str:
     return "" if math.isnan(value) else f"{value:.{digits}f}"
 
 
-def compute(progress: bool = False) -> dict[str, Rows]:
-    """Every traverse of the study, as the rows of the three files."""
-    rows: dict[str, Rows] = {"aziz": [], "chierici": [], "fluids": []}
-    for case in AZIZ_CASES:
-        for well in aziz():
-            for method in METHODS:
-                outcome = aziz_bottom_pressure(well, method, case)
-                error = (outcome.pressure / well.p_bottom_psi - 1.0) * 100.0
-                rows["aziz"].append(
-                    {
-                        "case": case.name,
-                        "well": str(well.no),
-                        "method": method,
-                        "status": outcome.status,
-                        "bhp_psi": _number(outcome.pressure, 3),
-                        "error_pct": _number(error, 4),
-                        "warnings": outcome.warnings,
-                        "outside_inclinations": str(int(outcome.outside_inclinations)),
-                    }
-                )
-        if progress:
-            print(f"Aziz et al.: {case.name}", flush=True)
-    for chierici_case in CHIERICI_CASES:
-        for chierici_well in chierici():
-            if chierici_well.annulus:
-                continue
-            for method in METHODS:
-                outcome = chierici_bottom_pressure(chierici_well, method, chierici_case)
-                drop = outcome.pressure - chierici_well.pwh_kgcm2a
-                error = (drop / chierici_well.dp_meas - 1.0) * 100.0
-                rows["chierici"].append(
-                    {
-                        "case": chierici_case.name,
-                        "well": str(chierici_well.case),
-                        "method": method,
-                        "status": outcome.status,
-                        "bhp_kgcm2a": _number(outcome.pressure, 4),
-                        "dp_error_pct": _number(error, 4),
-                        "warnings": outcome.warnings,
-                        "outside_inclinations": str(int(outcome.outside_inclinations)),
-                    }
-                )
-        if progress:
-            print(f"Chierici et al.: {chierici_case.name}", flush=True)
-    for chierici_well in chierici():
-        check = chierici_fluid_check(chierici_well)
-        rows["fluids"].append(
+def _aziz_rows(case_number: int) -> Rows:
+    """Every well of Aziz et al. by every method, with one case of the assumptions."""
+    case = AZIZ_CASES[case_number]
+    rows: Rows = []
+    for well in aziz():
+        for method in METHODS:
+            outcome = aziz_bottom_pressure(well, method, case)
+            error = (outcome.pressure / well.p_bottom_psi - 1.0) * 100.0
+            rows.append(
+                {
+                    "case": case.name,
+                    "well": str(well.no),
+                    "method": method,
+                    "status": outcome.status,
+                    "bhp_psi": _number(outcome.pressure, 3),
+                    "error_pct": _number(error, 4),
+                    "warnings": outcome.warnings,
+                    "outside_inclinations": str(int(outcome.outside_inclinations)),
+                }
+            )
+    return rows
+
+
+def _chierici_rows(case_number: int) -> Rows:
+    """Every well of Chierici et al. that flows up the tubing, by every method."""
+    case = CHIERICI_CASES[case_number]
+    rows: Rows = []
+    for well in chierici():
+        if well.annulus:
+            continue
+        for method in METHODS:
+            outcome = chierici_bottom_pressure(well, method, case)
+            drop = outcome.pressure - well.pwh_kgcm2a
+            error = (drop / well.dp_meas - 1.0) * 100.0
+            rows.append(
+                {
+                    "case": case.name,
+                    "well": str(well.case),
+                    "method": method,
+                    "status": outcome.status,
+                    "bhp_kgcm2a": _number(outcome.pressure, 4),
+                    "dp_error_pct": _number(error, 4),
+                    "warnings": outcome.warnings,
+                    "outside_inclinations": str(int(outcome.outside_inclinations)),
+                }
+            )
+    return rows
+
+
+def _draw_rows(number: int) -> Rows:
+    """The errors of one draw: a row for each well that Aziz et al. do not question."""
+    case = aziz_draws(number)[-1]
+    rows: Rows = []
+    for well in aziz():
+        if well.questioned:
+            continue
+        errors = {method: _number(aziz_error(well, method, case), 4) for method in METHODS}
+        rows.append({"draw": str(number), "well": str(well.no), **errors})
+    return rows
+
+
+def _fluid_rows() -> Rows:
+    rows: Rows = []
+    for well in chierici():
+        check = chierici_fluid_check(well)
+        rows.append(
             {
-                "well": str(chierici_well.case),
-                "pb_measured_kgcm2a": f"{chierici_well.pb_kgcm2a:g}",
+                "well": str(well.case),
+                "pb_measured_kgcm2a": f"{well.pb_kgcm2a:g}",
                 "pb_rodlift_kgcm2a": _number(check.bubble_point, 4),
-                "rs_measured": f"{chierici_well.rs_pb:g}",
+                "rs_measured": f"{well.rs_pb:g}",
                 "rs_rodlift": _number(check.rs, 4),
-                "bo_measured": f"{chierici_well.bo_pb:g}",
+                "bo_measured": f"{well.bo_pb:g}",
                 "bo_rodlift": _number(check.bo, 6),
-                "muo_measured_cp": f"{chierici_well.muo_pb_cp:g}",
+                "muo_measured_cp": f"{well.muo_pb_cp:g}",
                 "muo_rodlift_cp": _number(check.viscosity, 6),
             }
         )
     return rows
+
+
+def drawn(count: int = DRAWS) -> Rows:
+    """What each of the first ``count`` draws takes, written so that it reads back exactly."""
+    return [
+        {"draw": str(number), **{name: repr(getattr(case, name)) for name in AZIZ_LIMITS}}
+        for number, case in enumerate(aziz_draws(count), start=1)
+    ]
+
+
+#: A part of the work that a process can take: the function of its rows and its number.
+_Part = tuple[str, Callable[[int], Rows], int, str]
+
+
+def _part(part: _Part) -> Rows:
+    return part[1](part[2])
+
+
+def _in_order(parts: list[_Part], processes: int | None) -> Iterator[Rows]:
+    """The rows of each part, in the order of the parts, whatever computes them.
+
+    A process of the pool starts anew, as on every platform it can: it shares nothing
+    with this one but the part that it is given.
+    """
+    if processes == 1:
+        yield from map(_part, parts)
+        return
+    fresh = multiprocessing.get_context("spawn")
+    with ProcessPoolExecutor(max_workers=processes, mp_context=fresh) as pool:
+        yield from pool.map(_part, parts)
+
+
+def compute(
+    progress: bool = False, *, draws: int = DRAWS, processes: int | None = None
+) -> dict[str, Rows]:
+    """Every traverse of the study, as the rows of its files.
+
+    ``draws`` is how many of the draws are computed, from the first; the file of what the
+    draws take always has them all. ``processes`` is how many processes share the work:
+    as many as the machine has processors unless told, and none but this one for 1. The
+    rows do not depend on it.
+    """
+    parts: list[_Part] = [
+        *(("aziz", _aziz_rows, n, f"Aziz et al.: {c.name}") for n, c in enumerate(AZIZ_CASES)),
+        *(
+            ("chierici", _chierici_rows, n, f"Chierici et al.: {c.name}")
+            for n, c in enumerate(CHIERICI_CASES)
+        ),
+        *(
+            ("aziz_draw_errors", _draw_rows, number, f"Aziz et al.: draw {number} of {draws}")
+            for number in range(1, draws + 1)
+        ),
+    ]
+    rows: dict[str, Rows] = {name: [] for name in FILES}
+    for part, found in zip(parts, _in_order(parts, processes), strict=True):
+        rows[part[0]] += found
+        if progress:
+            print(part[3], flush=True)
+    rows["fluids"] = _fluid_rows()
+    rows["aziz_draws"] = drawn()
+    return rows
+
+
+def first_draws(rows: dict[str, Rows], count: int) -> dict[str, Rows]:
+    """``rows`` with the errors of the first ``count`` draws only."""
+    kept = [row for row in rows["aziz_draw_errors"] if int(row["draw"]) <= count]
+    return {**rows, "aziz_draw_errors": kept}
 
 
 def write(rows: dict[str, Rows], directory: Path = RESULTS) -> None:
