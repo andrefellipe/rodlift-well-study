@@ -44,7 +44,8 @@ What the tables do not give is assumed, and each assumption is varied:
   the wellhead. The pressures are taken as absolute: the table heads the calculated
   bottom-hole pressure "psia" and gives its error against the measured one. A variation
   takes them as gauge pressures. The water of the five wells that produce some takes
-  rodlift's default gravity (1.07).
+  rodlift's default gravity (1.07). The gas gravity and the two temperatures are also
+  drawn together, 200 times ([How firm the order is](#how-firm-the-order-is)).
 - **Chierici et al.** give the tubing by its nominal size only. 2⅞ in is taken as 2.441 in
   inside, and 3½ and 5 in at two inside diameters each: 2.750 or 2.992 in, and 4.000 or
   4.408 in. The fluid is not fitted to the measured bubble points, formation volume
@@ -100,7 +101,8 @@ A negative error is a calculated pressure below the measured one. What the table
   the closest, by 8.4 to 8.5 % in absolute value; `aziz_govier_fogarasi` is at 8.4 %
   where the paper prints 8.9 % for its own method in the same wells. Which of the first
   few is the closest changes with the assumptions: `chierici`, `beggs_brill_palmer` or
-  `pearson` in three of the six variations.
+  `pearson` in three of the six variations, and one of five methods when the assumptions
+  are drawn together ([below](#how-firm-the-order-is)).
 - **`hagedorn_brown_modified` and `hagedorn_brown` are low** in the same wells, by 15.4 %
   and 40.2 % on average, and by 33.6 % and 60.3 % in the 8 wells with 300 psi or less at
   the wellhead.
@@ -111,6 +113,56 @@ A negative error is a calculated pressure below the measured one. What the table
   are within 3.5 to 4.3 %, and `hagedorn_brown_modified` is at 9.6 %.
 - **`guzhov` stops outside its domain** in 10 of the 44 wells of Aziz et al. and 2 of
   the 27 of Chierici et al.; its means are over the others only.
+
+## How firm the order is
+
+The variations change one assumption of the wells of Aziz et al. at a time. Here the
+three that are numbers change together, 200 times. Each draw takes a gas gravity of 0.65
+to 0.90, a wellhead temperature of 70 to 120 °F and a temperature gradient of 1.0 to
+2.0 °F per 100 ft, each as likely anywhere between its two ends, and independent of the
+other two. The ends are those of the variations, and 70 °F is the temperature that the
+study takes for the surface. In each draw, the methods that give a pressure in every one
+of the 44 wells are ranked by their mean absolute error.
+
+The table has the ten closest methods of the base case: the error there, the value that
+half of the draws are below and the two that 5 % and 95 % of them are below, the draws
+where the method is the closest of all and among the three closest, and its best and
+worst place in a draw. Every method is in [`results/summary.md`](results/summary.md),
+what each draw takes in [`results/aziz_draws.csv`](results/aziz_draws.csv), and the error
+of each well in each draw in
+[`results/aziz_draw_errors.csv`](results/aziz_draw_errors.csv).
+
+<!-- draws: start -->
+| Method | Base case | Half of the draws below | 90 % of the draws between | The closest, draws of 200 | Among the three closest | Places |
+|---|--:|--:|--:|--:|--:|--:|
+| `aziz_govier_fogarasi` | 8.4 | 8.5 | 8.2–9.0 | 107 | 193 | 1–4 |
+| `pearson` | 8.5 | 8.5 | 8.2–9.0 | 31 | 177 | 1–4 |
+| `chierici` | 8.5 | 8.7 | 8.3–9.1 | 1 | 92 | 1–5 |
+| `beggs_brill_palmer` | 8.7 | 8.6 | 8.0–9.3 | 56 | 108 | 1–5 |
+| `beggs_brill` | 8.9 | 8.8 | 8.4–9.3 | 5 | 30 | 1–8 |
+| `hasan_kabir` | 9.1 | 9.2 | 8.7–9.9 | 0 | 0 | 5–9 |
+| `dukler_minami` † | 9.1 | 9.2 | 8.9–9.8 | 0 | 0 | 5–8 |
+| `eaton` † | 9.3 | 9.4 | 9.0–9.7 | 0 | 0 | 6–12 |
+| `dukler_eaton` † | 9.4 | 9.5 | 9.1–9.9 | 0 | 0 | 7–10 |
+| `duns_ros` | 10.3 | 10.4 | 9.4–12.0 | 0 | 0 | 10–14 |
+<!-- draws: end -->
+
+- **Which method is the closest depends on what the paper does not give.**
+  `aziz_govier_fogarasi` is the closest in 107 of the 200 draws, `beggs_brill_palmer` in
+  56, `pearson` in 31, `beggs_brill` in 5 and `chierici` in 1. Their errors overlap: 90 %
+  of the draws give 8.2 to 9.0 % for the first of them and 8.0 to 9.3 % for the second.
+- **`aziz_govier_fogarasi` is among the three closest in 193 of the 200 draws**, and
+  `pearson` in 177. No method but those five is among the three closest in any draw, and
+  none is above the fifth place.
+- **From the 17th place down, the order is that of the base case in every draw**, but for
+  `lockhart_martinelli`, `oliemans` and `yocum`, which change places among themselves.
+  `hagedorn_brown_modified` is the 18th and `hagedorn_brown` the last of the 24 in every
+  draw, at 15.4 to 21.8 % and 36.5 to 45.2 % in 90 % of them.
+- **In one well, the method counts for more than the assumptions.** Of the spread of the
+  errors of a well, over the methods and the draws, 96.6 % is between the methods and
+  2.4 % between the draws; among the five that are ever the closest, 85.0 % and 13.2 %
+  ([`results/summary.md`](results/summary.md)). Over the 44 wells those five come within
+  0.9 point of each other in every draw, and there the assumptions decide which is first.
 
 ## Against the errors that the papers print
 
@@ -199,6 +251,12 @@ percentage points.
   rodlift's bubble points are from 38 % below to 116 % above them, and the viscosity of
   the eight oils of 8.3 to 12.5 °API is a fifth to a fourteenth of the measured one
   ([`results/summary.md`](results/summary.md)).
+- **The draws are not a measure of chance.** They take every value between two ends that
+  this study chose as equally likely, and the three as independent of each other. They
+  say how far the errors move between those ends, not how likely a gas gravity or a
+  temperature was in these wells. Being independent, the three can also disagree: in 8
+  of the 8,800 pairs of a well and a draw, all in the three shallowest wells, the
+  wellhead is warmer than the bottom, by up to 5.7 °F.
 - **The methods are rodlift's.** The study measures rodlift's implementation of each
   method. Where a book has modified a method, rodlift keeps both, as
   `hagedorn_brown` and `hagedorn_brown_modified`.
@@ -208,17 +266,24 @@ percentage points.
 With [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv sync                          # Python, rodlift at the version of pyproject.toml
-uv run python -m study run       # every traverse, about 4 minutes; writes results/
-uv run python -m study check     # every traverse again, compared with results/
-uv run pytest                    # checks of the transcribed tables and of the comparison
+uv sync                              # Python, rodlift at the version of pyproject.toml
+uv run python -m study run           # every traverse; writes results/ and the tables
+uv run python -m study check         # the cases and the first ten draws again, against results/
+uv run python -m study check --all   # the same with every draw
+uv run pytest                        # checks of the tables, of the comparison and of the draws
 ```
 
-The CI runs `check` on every change, so the files of `results/` are those that the
-pinned rodlift computes. `check` compares each pressure to 0.05 % of its value: a
-traverse is accurate to its steps, whose error rodlift estimates at 0.01 % of the
-pressure, and the same traverse agrees to about that on two platforms, not to the last
-digit. The tables are written from the files, and do not change with the platform.
+The traverses are shared among the processors of the machine, or among as many processes
+as `--processes` says, and the results do not depend on it. With 12 processes on a
+laptop, `run` and `check --all` take about 10 minutes each, and `check` about one. On the
+machines of the CI, `check` has taken 5 to 12 minutes, and `check --all` two hours.
+
+The CI runs `check` on every change, and `check --all` after every change of `main`, so
+the files of `results/` are those that the pinned rodlift computes. `check` compares each
+pressure to 0.05 % of its value, and each error to 0.2 point: a traverse is accurate to
+its steps, whose error rodlift estimates at 0.01 % of the pressure, and the same traverse
+agrees to about that on two platforms, not to the last digit. The tables are written from
+the files, and do not change with the platform.
 
 ## References
 

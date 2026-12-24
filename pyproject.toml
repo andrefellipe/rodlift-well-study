@@ -8,6 +8,8 @@ requires-python = ">=3.11"
 dependencies = [
     # the release that the files of results/ were computed with
     "rodlift==1.0.0",
+    # the generator of the draws; rodlift needs the same
+    "numpy>=1.26",
 ]
 
 [dependency-groups]

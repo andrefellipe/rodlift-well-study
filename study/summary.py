@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import math
 import statistics
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from study import METHODS, RODLIFT_VERSION
-from study.compute import AZIZ_CASES, CHIERICI_CASES
+from study.compute import AZIZ_CASES, AZIZ_LIMITS, CHIERICI_CASES, SEED
 from study.results import Rows
 from study.wells import AzizWell, ChiericiWell, aziz, chierici, espanol
 
@@ -128,6 +130,106 @@ class _Errors:
         return sorted(METHODS, key=key)
 
 
+def quantile(values: Sequence[float], share: float) -> float:
+    """The value that ``share`` of ``values`` are below, between two of them by a line."""
+    ordered = sorted(values)
+    place = (len(ordered) - 1) * share
+    below = math.floor(place)
+    above = min(below + 1, len(ordered) - 1)
+    return ordered[below] + (place - below) * (ordered[above] - ordered[below])
+
+
+@dataclass(frozen=True)
+class OverDraws:
+    """The mean absolute error of a method over the draws, %, and its place among the methods."""
+
+    #: The draws where the method gives a pressure in every well; it has no place in another.
+    draws: int
+    #: The values that 5 %, half and 95 % of those draws are below.
+    low: float
+    median: float
+    high: float
+    #: The draws where the method is the closest of all, and among the three closest.
+    first: int
+    first_three: int
+    #: Its best and its worst place in a draw.
+    best: int
+    worst: int
+
+
+class Draws:
+    """The errors of the draws, by draw, method and well, from the rows of their file."""
+
+    def __init__(self, rows: Rows) -> None:
+        self.errors: dict[int, dict[str, dict[int, float]]] = defaultdict(lambda: defaultdict(dict))
+        self.wells: set[int] = set()
+        for row in rows:
+            draw, well = int(row["draw"]), int(row["well"])
+            self.wells.add(well)
+            for method in METHODS:
+                if row[method]:
+                    self.errors[draw][method][well] = float(row[method])
+
+    def mean_abs(self) -> dict[int, dict[str, float]]:
+        """By draw, the mean absolute error of each method that gives a pressure in every well."""
+        return {
+            draw: {
+                method: statistics.fmean(abs(error) for error in errors.values())
+                for method, errors in by_method.items()
+                if len(errors) == len(self.wells)
+            }
+            for draw, by_method in sorted(self.errors.items())
+        }
+
+    def over(self) -> dict[str, OverDraws]:
+        """Each method over the draws; a method that has a place in none is left out.
+
+        The place of a method in a draw is 1 for the smallest mean absolute error among the
+        methods that give a pressure in every well; two methods of one error share a place.
+        """
+        errors: dict[str, list[float]] = defaultdict(list)
+        places: dict[str, list[int]] = defaultdict(list)
+        for by_method in self.mean_abs().values():
+            for method, error in by_method.items():
+                errors[method].append(error)
+                places[method].append(1 + sum(other < error for other in by_method.values()))
+        return {
+            method: OverDraws(
+                draws=len(errors[method]),
+                low=quantile(errors[method], 0.05),
+                median=quantile(errors[method], 0.5),
+                high=quantile(errors[method], 0.95),
+                first=sum(place == 1 for place in places[method]),
+                first_three=sum(place <= 3 for place in places[method]),
+                best=min(places[method]),
+                worst=max(places[method]),
+            )
+            for method in METHODS
+            if method in errors
+        }
+
+    def spread(self, methods: Sequence[str]) -> tuple[float, float, float]:
+        """How the spread of the errors of a well splits: the methods, the draws, the rest.
+
+        For each well, the errors of ``methods`` in the draws make a table. Its sum of
+        squares about its mean is that of the means of the methods, plus that of the means
+        of the draws, plus a rest where the two act together. The three shares are those of
+        the sums over the wells. Each method gives a pressure in every well of every draw.
+        """
+        between_methods = between_draws = whole = 0.0
+        draws = sorted(self.errors)
+        for well in sorted(self.wells):
+            table = [[self.errors[draw][method][well] for draw in draws] for method in methods]
+            mean = statistics.fmean(error for row in table for error in row)
+            of_methods = [statistics.fmean(row) for row in table]
+            of_draws = [statistics.fmean(column) for column in zip(*table, strict=True)]
+            between_methods += len(draws) * math.fsum((m - mean) ** 2 for m in of_methods)
+            between_draws += len(methods) * math.fsum((d - mean) ** 2 for d in of_draws)
+            whole += math.fsum((error - mean) ** 2 for row in table for error in row)
+        rest = whole - between_methods - between_draws
+        return between_methods / whole, between_draws / whole, rest / whole
+
+
 def _aziz_subsets(wells: list[AzizWell]) -> dict[str, list[int]]:
     usable = [w.no for w in wells if not w.questioned]
     low = [w.no for w in wells if not w.questioned and w.p_top_psi <= 300.0]
@@ -167,6 +269,62 @@ def _method_table(
                 f"| *printed: {label}* | {stats.n} | {_signed(stats.mean)} "
                 f"| {stats.mean_abs:.1f} | |"
             )
+    return lines
+
+
+def _limits(name: str, digits: int) -> str:
+    low, high = AZIZ_LIMITS[name]
+    return f"{low:.{digits}f} to {high:.{digits}f}"
+
+
+def _draws_table(
+    errors: _Errors, draws: Draws, wells: list[int], methods: list[str], count: int
+) -> list[str]:
+    """One row for each of ``methods``: its error in the base case and over the draws."""
+    over = draws.over()
+    lines = [
+        f"| Method | Base case | Half of the draws below | 90 % of the draws between "
+        f"| The closest, draws of {count} | Among the three closest | Places |",
+        "|---|--:|--:|--:|--:|--:|--:|",
+    ]
+    for method in methods:
+        base = errors.stats(AZIZ_CASES[0].name, method, wells)
+        cell = DASH if base is None else f"{base.mean_abs:.1f}"
+        if base is not None and base.n != len(wells):
+            cell += f" ({base.n})"
+        found = over.get(method)
+        if found is None:
+            lines.append(f"| {errors.name(method)} | {cell} " + f"| {DASH} " * 5 + "|")
+            continue
+        places = (
+            f"{found.best}" if found.best == found.worst else f"{found.best}{DASH}{found.worst}"
+        )
+        some = "" if found.draws == count else f" ({found.draws})"
+        lines.append(
+            f"| {errors.name(method)} | {cell} | {found.median:.1f}{some} "
+            f"| {found.low:.1f}{DASH}{found.high:.1f} "
+            f"| {found.first} | {found.first_three} | {places} |"
+        )
+    return lines
+
+
+def _spread_table(draws: Draws) -> list[str]:
+    """The shares of the spread, for every method with a place and for those ever the closest."""
+    over = draws.over()
+    count = len(draws.errors)
+    whole = [method for method, found in over.items() if found.draws == count]
+    closest = [method for method in whole if over[method].first]
+    lines = [
+        "| Methods | Between the methods, % | Between the draws, % | The two together, % |",
+        "|---|--:|--:|--:|",
+    ]
+    for label, methods in (
+        (f"The {len(whole)} that give a pressure in every well of every draw", whole),
+        (f"The {len(closest)} that are the closest in at least one draw", closest),
+    ):
+        if len(methods) > 1:
+            shares = " | ".join(f"{100.0 * share:.1f}" for share in draws.spread(methods))
+            lines.append(f"| {label} | {shares} |")
     return lines
 
 
@@ -357,6 +515,42 @@ def render(rows: dict[str, Rows]) -> str:
         + " | ".join(f"`{az.ranked(c.name, a_sets['usable'])[0]}`" for c in AZIZ_CASES)
         + " |"
     )
+    drawn = Draws(rows["aziz_draw_errors"])
+    count, in_wells = len(drawn.errors), len(a_sets["usable"])
+    gravity, top = _limits("gas_sg", 2), _limits("top_f", 0)
+    gradient, surface = _limits("gradient_f_per_100ft", 1), f"{AZIZ_CASES[0].surface_f:.0f}"
+    out += [
+        "",
+        f"### What the paper does not give, drawn {count} times",
+        "",
+        "The cases above change one assumption at a time. Here the three that are numbers",
+        f"change together, {count} times. Each draw takes a gas gravity of {gravity}, a wellhead",
+        f"temperature of {top} °F and a temperature gradient of {gradient} °F per 100 ft,",
+        "each as likely anywhere between its two ends, and independent of the other two. The",
+        f"ends are those of the variations above, and {surface} °F is the temperature that the",
+        "study takes for the surface. The pressures stay absolute. What each draw takes is in",
+        f"`aziz_draws.csv`: the numbers of NumPy's PCG64 generator with the seed {SEED}.",
+        "",
+        f"In each draw, the mean absolute error of a method is that of the {in_wells} wells, and",
+        "the methods that give a pressure in every well are ranked by it. The table gives that",
+        "error in the base case, the value that half of the draws are below, and the two that",
+        "5 % and 95 % of them are below; then the draws where the method is the closest of all",
+        "and among the three closest, and its best and worst place in a draw. In brackets:",
+        "after the base case, the wells in which the method gave a pressure, where it gave none",
+        "in some; after the middle value, the draws in which it has a place, where it has none",
+        "in some. The error of each well in each draw is in `aziz_draw_errors.csv`.",
+        "",
+        *_draws_table(az, drawn, a_sets["usable"], az.ranked(base, a_sets["usable"]), count),
+        "",
+        "How much do the methods differ in a well, and how much do the assumptions move them?",
+        "For each well, the errors of the methods in the draws make a table, a row for each",
+        "method and a column for each draw. The sum of the squares of its distances from its",
+        "mean splits in three: what the means of the rows have, what the means of the columns",
+        "have, and a rest, where a method answers to a draw otherwise than the others do. The",
+        f"shares below are those of the sums over the {in_wells} wells.",
+        "",
+        *_spread_table(drawn),
+    ]
     out += [
         "",
         "### rodlift against the errors that the paper prints, base case",
@@ -466,6 +660,18 @@ def readme_printed(rows: dict[str, Rows]) -> str:
         ch, CHIERICI_CASES[0].name, _printed_chierici(chierici()), "Chierici et al."
     )[2:]
     return "\n".join(lines) + "\n"
+
+
+#: How many methods the table of the draws of the README has: the closest in the base case.
+README_DRAWS = 10
+
+
+def readme_draws(rows: dict[str, Rows]) -> str:
+    """The table of the README over the draws: the ten closest methods of the base case."""
+    az, drawn = _Errors(rows["aziz"], "error_pct"), Draws(rows["aziz_draw_errors"])
+    wells = _aziz_subsets(aziz())["usable"]
+    methods = az.ranked(AZIZ_CASES[0].name, wells)[:README_DRAWS]
+    return "\n".join(_draws_table(az, drawn, wells, methods, len(drawn.errors))) + "\n"
 
 
 def readme_table(rows: dict[str, Rows]) -> str:

@@ -26,5 +26,24 @@ jobs:
       - run: uv run ruff check study tests
       - run: uv run mypy
       - run: uv run pytest
-      # every traverse again, compared with results/, and the tables with the files
+      # the traverses of every case and of the first ten draws again, compared with
+      # results/, and the tables with the files
       - run: uv run python -m study check
+
+  # The same with every draw. It takes longer than a change should wait for (1 h 59 min
+  # when it was first run, on 2026-12-24), so it runs after a change of main and when it
+  # is started by hand. The limit is twice that time.
+  every-draw:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        with:
+          version: "latest-known"
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: uv run python -m study check --all
